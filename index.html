@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-title" content="Nodo">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Nodo — estudio de diseño y desarrollo en Córdoba. Marcas, webs y sistemas a medida. The art of connection.">
@@ -26,6 +27,9 @@
   <style>.pcard{box-sizing:border-box;-webkit-appearance:none;appearance:none}.pc-art{width:100%;box-sizing:border-box;align-self:stretch}</style>
 <script src="./vendor/react-dom.js"></script>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="./nodo.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
 <x-dc>
@@ -33,8 +37,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <style>
-body{margin:0;background:#000000}
-a{color:#FFFFFF}a:hover{color:#A0A0A0}
+body{margin:0;background:#F5F5F7}
+a{color:inherit}
 .stage{font-family:'Figtree',system-ui,sans-serif}
 *{box-sizing:border-box}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -109,134 +113,7 @@ a{color:#FFFFFF}a:hover{color:#A0A0A0}
 .ff:hover .ff-item,.ff:focus-within .ff-item{opacity:1;transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--r)) scale(1);transition:transform var(--o) var(--sp) calc(var(--i)*var(--st)),opacity 160ms ease calc(var(--i)*var(--st))}
 .ff:hover .ff-drift,.ff:focus-within .ff-drift{animation-play-state:running}
 @keyframes ffDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-/* MENU */
-.mn-burger{display:inline-flex;flex-direction:column;gap:5px;width:18px}
-.mn-burger i{display:block;height:1px;background:#FFFFFF;transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.mn-burger i:last-child{width:11px;margin-left:auto}
-.mn-open:hover .mn-burger i:last-child{transform:scaleX(1.64);transform-origin:right}
-.mn{position:fixed;inset:0;z-index:50;background:#000000;color:#FFFFFF;display:flex;flex-direction:column;padding:14px clamp(16px,4.2vw,60px) calc(28px + env(safe-area-inset-bottom));overflow:hidden;clip-path:inset(0 0 0 0);animation:mnIn .75s cubic-bezier(.76,0,.24,1) both}
-.mn.out{animation:mnOut .55s cubic-bezier(.76,0,.24,1) .12s both}
-@keyframes mnIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes mnOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
-.mn-mark{position:absolute;right:-18vw;bottom:-14vh;width:78vw;max-width:640px;height:auto;fill:none;stroke:rgba(255,255,255,.07);stroke-width:1.2;transform:rotate(-8deg);animation:mnMark 1.6s cubic-bezier(.16,1,.3,1) .2s both;pointer-events:none}
-@keyframes mnMark{from{opacity:0;transform:rotate(-22deg) scale(.9)}to{opacity:1;transform:rotate(-8deg)}}
-.mn-top{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:44px;animation:mnFade .6s ease .35s both}
-.mn-close{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0;border:0;background:transparent;color:#FFFFFF;font-family:inherit;font-size:11px;letter-spacing:2.5px;cursor:pointer}
-.mn-x{position:relative;width:16px;height:16px}
-.mn-x::before,.mn-x::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#FFFFFF;transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.mn-x::before{transform:rotate(45deg)}.mn-x::after{transform:rotate(-45deg)}
-.mn-close:hover .mn-x::before{transform:rotate(135deg)}.mn-close:hover .mn-x::after{transform:rotate(45deg)}
-.mn-nav{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px}
-.mn-row{display:block;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.1)}
-.mn-row:first-child{border-top:1px solid rgba(255,255,255,.1)}
-.mn-link{display:flex;align-items:baseline;gap:18px;padding:14px 0;color:#FFFFFF;text-decoration:none;transform:translateY(105%);animation:mnUp .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.32s + var(--i)*.07s)}
-.mn.out .mn-link{animation:mnDown .45s cubic-bezier(.7,0,.84,0) both;animation-delay:calc(var(--i)*.03s)}
-@keyframes mnUp{from{transform:translateY(105%)}to{transform:none}}
-@keyframes mnDown{from{transform:none}to{transform:translateY(-105%)}}
-.mn-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6E6E;min-width:22px}
-.mn-word{font-size:clamp(44px,11vw,104px);font-weight:300;letter-spacing:-.03em;line-height:1;transition:transform .6s cubic-bezier(.16,1,.3,1),color .3s ease}
-.mn-arr{margin-left:auto;align-self:center;font-size:22px;opacity:0;transform:translateX(-12px);transition:opacity .3s ease,transform .6s cubic-bezier(.16,1,.3,1)}
-.mn-link:hover .mn-word,.mn-link:focus-visible .mn-word{transform:translateX(10px)}
-.mn-link:hover .mn-arr,.mn-link:focus-visible .mn-arr{opacity:1;transform:none}
-.mn-hi .mn-word,.mn-hi .mn-arr{color:#FF6400}
-.mn-foot{position:relative;display:flex;flex-direction:column;gap:18px;animation:mnFade .7s ease .6s both}
-.mn.out .mn-top,.mn.out .mn-foot{animation:mnFadeOut .25s ease both}
-.mn-cta{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:0 20px;border-radius:999px;background:#FFFFFF;color:#000000!important;text-decoration:none;font-size:15px;font-weight:500}
-.mn-meta{display:flex;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;font-size:11px;letter-spacing:2px;color:#A0A0A0}
-.mn-meta a{color:#A0A0A0;text-decoration:none}
-@keyframes mnFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes mnFadeOut{to{opacity:0}}
-@media (prefers-reduced-motion:reduce){.mn,.mn.out,.mn-link,.mn.out .mn-link,.mn-mark,.mn-top,.mn-foot{animation-duration:.01s!important;animation-delay:0s!important}}
-/* SERVICIOS */
-.sv-grid{display:grid;grid-template-columns:1fr;gap:clamp(16px,2vw,24px)}
-@media (min-width:900px){.sv-grid{grid-template-columns:1fr 1fr}}
-.sv-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:linear-gradient(180deg,#0E0E0E,#070707);border:1px solid rgba(255,255,255,.09);transition:border-color .5s ease,transform .8s cubic-bezier(.16,1,.3,1)}
-.sv-card:hover{border-color:rgba(255,255,255,.22);transform:translateY(-4px)}
-.sv-hi{border-color:rgba(255,100,0,.35)}
-.sv-txt{padding:clamp(24px,3vw,36px) clamp(22px,3vw,36px) 0;display:flex;flex-direction:column;gap:12px}
-.sv-n{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:#FF6400}
-.sv-txt h3{margin:0;font-size:clamp(30px,3vw,42px);font-weight:300;letter-spacing:-.02em}
-.sv-txt p{margin:0;max-width:30em;font-size:15px;line-height:1.6;color:#BDBDBD}
-.sv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
-.sv-chips li{padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#A0A0A0}
-.sv-stage{position:relative;height:clamp(380px,34vw,420px);margin-top:28px;display:flex;justify-content:center;overflow:hidden}
-.sv-stage::before{content:"";position:absolute;left:50%;top:40%;width:340px;height:340px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,100,0,.16),transparent 65%);pointer-events:none}
-.ph{position:relative;width:236px;height:500px;flex:none;border-radius:42px;padding:9px;background:#1C1C1E;box-shadow:inset 0 0 0 1.5px #3A3A3C,0 30px 60px rgba(0,0,0,.6);transform:translateY(16px);transition:transform 1s cubic-bezier(.16,1,.3,1)}
-.sv-card:hover .ph{transform:translateY(0)}
-.ph-screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:#F4F2EE;color:#111;font-size:12px}
-.ph-island{position:absolute;z-index:3;top:18px;left:50%;width:74px;height:22px;transform:translateX(-50%);border-radius:20px;background:#000}
-.ph-status{position:absolute;z-index:2;top:20px;left:30px;right:26px;display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#111}
-.ph-dark .ph-status{color:#FFF}
-.ph-sig{display:flex;align-items:flex-end;gap:2px}.ph-sig i{width:3px;background:currentColor;border-radius:1px}.ph-sig i:nth-child(1){height:5px}.ph-sig i:nth-child(2){height:7px}.ph-sig i:nth-child(3){height:9px}
-/* reservas */
-.bk{position:relative;height:100%;padding:52px 16px 16px;display:flex;flex-direction:column;gap:12px}
-.bk-h small,.br small{font-size:9px;letter-spacing:1.6px;color:#8A8A8A}
-.bk-h b{display:block;margin-top:3px;font-size:19px;font-weight:600;letter-spacing:-.02em}
-.bk-svc{display:flex;justify-content:space-between;padding:11px 12px;border-radius:12px;background:#FFF;box-shadow:0 1px 0 rgba(0,0,0,.05)}
-.bk-svc span{color:#8A8A8A}
-.bk-days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.bk-days span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border-radius:11px;background:#FFF;font-size:10px;color:#8A8A8A}
-.bk-days b{font-size:15px;color:#111}
-.bk-days .on{background:#111;color:#BBB}.bk-days .on b{color:#FFF}
-.bk-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.bk-slots span{padding:9px 0;text-align:center;border-radius:10px;background:#FFF;font-weight:500}
-.bk-slots .off{color:#C4C4C4;text-decoration:line-through}
-.bk-slots .pick{animation:bkPick 6s cubic-bezier(.16,1,.3,1) infinite}
-@keyframes bkPick{0%,18%{background:#FFF;color:#111}24%,90%{background:#FF6400;color:#FFF}97%,100%{background:#FFF;color:#111}}
-.bk-btn{margin-top:auto;padding:13px;text-align:center;border-radius:14px;background:#111;color:#FFF;font-weight:600}
-.bk-sheet{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 12px 22px;border-radius:26px;background:#FFF;box-shadow:0 -10px 30px rgba(0,0,0,.12);animation:bkSheet 6s cubic-bezier(.16,1,.3,1) infinite}
-.bk-sheet b{font-size:15px}.bk-sheet small{color:#8A8A8A}
-.bk-ok{display:grid;place-items:center;width:38px;height:38px;margin-bottom:4px;border-radius:50%;background:#FF6400;color:#FFF;font-size:18px}
-@keyframes bkSheet{0%,38%{transform:translateY(130%)}46%,88%{transform:none}96%,100%{transform:translateY(130%)}}
-/* whatsapp */
-.wa{height:100%;display:flex;flex-direction:column;background:#ECE5DD}
-.wa-h{display:flex;align-items:center;gap:9px;padding:50px 14px 10px;background:#F7F7F7;border-bottom:1px solid #DDD}
-.wa-h b{display:block;font-size:13px}.wa-h small{font-size:10px;color:#25A35A}
-.wa-av{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#111;color:#FFF;font-weight:700}
-.wa-body{flex:1;display:flex;flex-direction:column;gap:7px;padding:12px 10px}
-.wa-day{align-self:center;padding:3px 9px;border-radius:7px;background:#E1F2FB;font-size:9px;letter-spacing:1px;color:#555}
-.wa-m{max-width:84%;padding:8px 10px;border-radius:10px;line-height:1.45;box-shadow:0 1px 0 rgba(0,0,0,.08)}
-.wa-in{align-self:flex-start;background:#FFF}
-.wa-out{align-self:flex-end;background:#DCF8C6}
-.wa-tag{align-self:center;margin-top:4px;padding:6px 11px;border-radius:999px;background:#111;color:#FFF;font-size:10.5px}
-.sq{opacity:0;animation:sq 8s cubic-bezier(.16,1,.3,1) infinite;animation-delay:calc(var(--d)*.9s)}
-@keyframes sq{0%{opacity:0;transform:translateY(10px) scale(.96)}6%,80%{opacity:1;transform:none}88%,100%{opacity:0;transform:translateY(-4px)}}
-/* marca */
-.br{height:100%;padding:54px 16px 16px;display:flex;flex-direction:column;gap:12px;background:#F2EDE6}
-.br-logo{display:flex;align-items:baseline;justify-content:center;gap:4px;padding:26px 0;border-radius:16px;background:#2B2B2B;color:#F2EDE6;font-size:30px;letter-spacing:-.03em}
-.br-logo span{font-weight:300}.br-logo i{font-style:normal;font-weight:700;color:#FF6400}
-.br-pal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.br-pal span{height:46px;border-radius:10px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transform-origin:bottom;animation:brPal 6s cubic-bezier(.16,1,.3,1) infinite;animation-delay:calc(var(--d)*.12s)}
-@keyframes brPal{0%,6%{transform:scaleY(.2);opacity:0}16%,90%{transform:none;opacity:1}100%{opacity:0}}
-.br-type{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#FFF}
-.br-type b{font-size:30px;font-weight:300}.br-type span{display:block;font-size:11px}
-.br-pack{flex:1;display:grid;place-items:center;border-radius:14px;background:repeating-linear-gradient(45deg,#E6DED3 0 8px,#EDE6DC 8px 16px)}
-.br-label{padding:12px 18px;border-radius:50%/40%;background:#FF6400;color:#FFF;font-size:16px;transform:rotate(-6deg);animation:brLab 6s ease-in-out infinite}
-.br-label i{font-style:normal;font-weight:700}
-@keyframes brLab{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-2deg) translateY(-3px)}}
-/* reel */
-.rl{position:relative;height:100%;color:#FFF;background:#111}
-.rl-bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 30% 20%,#FF6400 0%,#7A2A00 45%,#120700 100%);animation:rlBg 8s ease-in-out infinite alternate}
-@keyframes rlBg{to{filter:hue-rotate(-18deg) brightness(.9)}}
-.rl-prog{position:absolute;z-index:2;top:46px;left:14px;right:14px;height:2px;border-radius:2px;background:rgba(255,255,255,.3)}
-.rl-prog i{display:block;height:100%;background:#FFF;transform-origin:left;animation:prog 8s linear infinite}
-.rl-cap{position:absolute;left:16px;right:52px;top:42%;font-size:21px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
-.rl-a,.rl-b{position:absolute;left:0;top:0}
-.rl-a{animation:rlA 8s ease infinite}.rl-b{opacity:0;animation:rlB 8s ease infinite}
-@keyframes rlA{0%,44%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-12px)}}
-@keyframes rlB{0%,48%{opacity:0;transform:translateY(12px)}54%,94%{opacity:1;transform:none}100%{opacity:0}}
-.rl-side{position:absolute;right:10px;bottom:96px;display:flex;flex-direction:column;gap:16px;font-size:19px;text-align:center}
-.rl-side small{display:block;font-size:9px}
-.rl-foot{position:absolute;left:16px;right:16px;bottom:56px;display:flex;flex-direction:column;gap:3px;font-size:11.5px}
-/* pasos */
-.sv-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px);padding-top:28px;border-top:1px solid rgba(255,255,255,.12)}
-.sv-steps span{font-family:'JetBrains Mono',monospace;font-size:11px;color:#FF6400}
-.sv-steps b{display:block;margin:8px 0 6px;font-size:18px;font-weight:400}
-.sv-steps p{margin:0;font-size:14px;line-height:1.6;color:#A0A0A0}
-@media (prefers-reduced-motion:reduce){.sv-card *{animation:none!important}.sq,.br-pal span{opacity:1}.bk-sheet{transform:translateY(130%)}}
-.navd{display:flex}
-.menub{display:none!important}
-@media (max-width:900px){.navd{display:none}.menub{display:inline-flex!important;align-items:center}.hide-sm{display:none}}
+
 .idx{transition:background .4s cubic-bezier(.25,.46,.45,.94),padding-left .8s cubic-bezier(.16,1,.3,1)}
 .idx:hover{background:rgba(255,255,255,.04);padding-left:12px}
 .cbtn{transition:opacity .3s ease}
@@ -327,7 +204,7 @@ a{color:#FFFFFF}a:hover{color:#A0A0A0}
 </style>
 </helmet>
 
-<div style="font-family:'Jost','Futura','Century Gothic',sans-serif;font-weight:300;color:#FFFFFF;background:#000000;overflow-x:clip;-webkit-font-smoothing:antialiased">
+<div style="font-family:'Jost','Futura','Century Gothic',sans-serif;font-weight:300;color:#1D1D1F;background:#F5F5F7;overflow-x:clip;-webkit-font-smoothing:antialiased">
 
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
 <g id="lg-lino"><path fill="#fff" d="M73.3,454.94h46.18v129.05h83.12v41.07H73.3v-170.13Z"></path><path fill="#e70000" d="M237.11,454.94h46.18v170.13h-46.18v-170.13Z"></path><path fill="#fff" d="M485.98,454.94v170.13h-41.07l-69.02-95.76.97,41.07v54.68h-45.930v-170.13h41.07l69.02,96.24-.97-41.56v-54.68h45.93Z"></path><path fill="#fff" d="M524.13,540c0-54.44,36.7-89.44,93.81-89.44s93.81,35,93.81,89.44-36.7,89.44-93.81,89.44-93.81-35-93.81-89.44ZM665.58,540c0-29.650-18.71-48.85-47.64-48.85s-47.64,19.2-47.64,48.85,18.71,48.85,47.64,48.85,47.64-19.2,47.64-48.85Z"></path><path fill="#fff" d="M969.86,576.94c0,29.65-25.03,48.12-65.86,48.12h-85.79v-170.13h85.79c37.19,0,60.76,17.5,60.76,45.45,0,16.28-7.78,28.68-21.39,35.48,16.53,7.53,26.49,22.6,26.49,41.07ZM863.17,491.88v27.71h41.07c10.21,0,15.8-5.1,15.8-13.85s-5.59-13.85-15.8-13.85h-41.07ZM924.9,571.11c0-10.21-6.81-16.04-18.71-16.04h-43.02v32.08h43.02c11.91,0,18.71-5.83,18.71-16.04Z"></path><path fill="#fff" d="M1126.62,596.87h-78.99l-11.42,28.19h-49.34l76.31-170.13h48.61l75.83,170.13h-49.82l-11.18-28.19ZM1087.25,498.2l-24.06,59.79h47.64l-23.57-59.79Z"></path><path fill="#fff" d="M1277.55,570.14h-17.01v54.93h-46.18v-170.13h84.33c37.67,0,61.98,23.82,61.98,58.33,0,25.03-12.4,43.5-35.97,52.25l46.42,59.54h-53.95l-39.62-54.93ZM1291.64,493.34h-31.59v41.32h31.59c15.31,0,23.57-7.29,23.57-20.66s-8.26-20.66-23.57-20.66Z"></path><path fill="#fff" d="M1555.34,576.94c0,29.65-25.03,48.12-65.86,48.12h-85.79v-170.13h85.79c37.19,0,60.76,17.5,60.76,45.45,0,16.28-7.78,28.68-21.39,35.48,16.53,7.53,26.49,22.6,26.49,41.07ZM1448.64,491.88v27.71h41.07c10.21,0,15.8-5.1,15.8-13.85s-5.590-13.85-15.8-13.85h-41.07ZM1510.37,571.11c0-10.21-6.81-16.04-18.71-16.04h-43.02v32.08h43.02c11.91,0,18.71-5.83,18.71-16.04Z"></path><path fill="#fff" d="M1729.83,587.15v37.91h-135.37v-170.13h131.97v37.43h-87.49v28.44h82.63v35.97h-82.63v30.38h90.9Z"></path><path fill="#fff" d="M1833.13,570.14h-17.01v54.93h-46.18v-170.13h84.33c37.67,0,61.98,23.820,61.98,58.33,0,25.03-12.4,43.5-35.97,52.25l46.42,59.54h-53.95l-39.62-54.93ZM1847.22,493.34h-31.59v41.32h31.59c15.31,0,23.57-7.29,23.57-20.66s-8.26-20.66-23.57-20.66Z"></path></g>
@@ -337,12 +214,12 @@ a{color:#FFFFFF}a:hover{color:#A0A0A0}
 </defs></svg>
 
 <!-- HEADER -->
-<header class="hdr-in" style="position:fixed;top:0;left:0;right:0;z-index:20;padding:14px clamp(16px,4.2vw,60px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)">
-<a href="#top" aria-label="nodo, inicio" class="lnk" style="display:flex;align-items:center;min-height:44px;text-decoration:none"><span style="display:flex;align-items:center;gap:10px"><svg aria-hidden="true" viewBox="0 0 360 420" style="width:19px;height:auto;display:block"><polygon fill="#FFFFFF" points="0,70 170,0 360,56 330,420 40,340"></polygon></svg><span style="font-family:Figtree,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.03em;color:#FFFFFF;line-height:1">nodo.</span></span></a>
-<nav aria-label="Secciones" class="navd" style="align-items:center;gap:clamp(20px,2.6vw,40px);font-size:11px;font-weight:400;letter-spacing:2.5px"><a href="#trabajo" class="lnk" style="color:#FFFFFF;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">TRABAJO</a><a href="#servicios" class="lnk" style="color:#FFFFFF;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">SERVICIOS</a><a href="#estudio" class="lnk" style="color:#FFFFFF;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">ESTUDIO</a></nav>
-<div style="grid-column:3;display:flex;justify-content:flex-end;align-items:center;gap:clamp(16px,3vw,40px)">
-<a href="#contacto" class="lnk" style="color:#FFFFFF;text-decoration:none;font-size:11px;font-weight:400;letter-spacing:2.5px;min-height:44px;display:inline-flex;align-items:center">HABLEMOS</a>
-<button type="button" onClick="{{openMenu}}" class="lnk menub mn-open" aria-label="Abrir menú" style="font-family:inherit;font-size:11px;font-weight:400;letter-spacing:2.5px;background:transparent;color:#FFFFFF;border:0;padding:0;min-height:44px;cursor:pointer;gap:10px">MENÚ<span class="mn-burger" aria-hidden="true"><i></i><i></i></span></button>
+<header class="hdr hdr-in on-dark" id="hdr">
+<a href="#top" aria-label="nodo, inicio" class="hdr-logo"><svg aria-hidden="true" viewBox="0 0 360 420" class="lg-poly"><polygon fill="currentColor" points="0,70 170,0 360,56 330,420 40,340"></polygon></svg><span class="lg-word">nodo.</span></a>
+<nav aria-label="Secciones" class="navd hdr-nav"><a href="#trabajo">Proyectos</a><a href="#servicios">Servicios</a><a href="#plan">Plan web</a><a href="#preguntas">Preguntas</a><a href="#estudio">Estudio</a></nav>
+<div class="hdr-r">
+<a href="#contacto" class="hdr-cta">Hablemos</a>
+<button type="button" onClick="{{openMenu}}" class="menub mn-open" aria-label="Abrir menú"><span class="mn-burger" aria-hidden="true"><i></i><i></i></span></button>
 </div>
 </header>
 
@@ -350,14 +227,15 @@ a{color:#FFFFFF}a:hover{color:#A0A0A0}
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="Menú" class="{{menuCls}}">
 <svg class="mn-mark" aria-hidden="true" viewBox="0 0 360 420"><polygon points="0,70 170,0 360,56 330,420 40,340"></polygon></svg>
-<div class="mn-top"><span style="display:flex;align-items:center;gap:10px"><svg aria-hidden="true" viewBox="0 0 360 420" style="width:19px;height:auto;display:block"><polygon fill="#FFFFFF" points="0,70 170,0 360,56 330,420 40,340"></polygon></svg><span style="font-family:Figtree,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.03em;color:#FFFFFF;line-height:1">nodo.</span></span>
+<div class="mn-top"><span class="hdr-logo"><svg aria-hidden="true" viewBox="0 0 360 420" class="lg-poly"><polygon fill="currentColor" points="0,70 170,0 360,56 330,420 40,340"></polygon></svg><span class="lg-word">nodo.</span></span>
 <button type="button" onClick="{{closeMenu}}" class="mn-close" aria-label="Cerrar menú"><span>CERRAR</span><span class="mn-x" aria-hidden="true"></span></button>
 </div>
 <nav aria-label="Principal" class="mn-nav">
-<span class="mn-row"><a href="#trabajo" onClick="{{closeMenu}}" class="mn-link" style="--i:0"><span class="mn-num">01</span><span class="mn-word">Trabajo</span><span class="mn-arr" aria-hidden="true">→</span></a></span>
+<span class="mn-row"><a href="#trabajo" onClick="{{closeMenu}}" class="mn-link" style="--i:0"><span class="mn-num">01</span><span class="mn-word">Proyectos</span><span class="mn-arr" aria-hidden="true">→</span></a></span>
 <span class="mn-row"><a href="#servicios" onClick="{{closeMenu}}" class="mn-link" style="--i:1"><span class="mn-num">02</span><span class="mn-word">Servicios</span><span class="mn-arr" aria-hidden="true">→</span></a></span>
-<span class="mn-row"><a href="#estudio" onClick="{{closeMenu}}" class="mn-link" style="--i:2"><span class="mn-num">03</span><span class="mn-word">Estudio</span><span class="mn-arr" aria-hidden="true">→</span></a></span>
-<span class="mn-row"><a href="#contacto" onClick="{{closeMenu}}" class="mn-link mn-hi" style="--i:3"><span class="mn-num">04</span><span class="mn-word">Hablemos</span><span class="mn-arr" aria-hidden="true">→</span></a></span>
+<span class="mn-row"><a href="#plan" onClick="{{closeMenu}}" class="mn-link" style="--i:2"><span class="mn-num">03</span><span class="mn-word">Plan web</span><span class="mn-arr" aria-hidden="true">→</span></a></span>
+<span class="mn-row"><a href="#preguntas" onClick="{{closeMenu}}" class="mn-link" style="--i:3"><span class="mn-num">04</span><span class="mn-word">Preguntas</span><span class="mn-arr" aria-hidden="true">→</span></a></span>
+<span class="mn-row"><a href="#contacto" onClick="{{closeMenu}}" class="mn-link mn-hi" style="--i:4"><span class="mn-num">05</span><span class="mn-word">Hablemos</span><span class="mn-arr" aria-hidden="true">→</span></a></span>
 </nav>
 <div class="mn-foot"><a href="https://wa.me/5493512107095" target="_blank" rel="noopener noreferrer" class="mn-cta">Escribinos por WhatsApp <span aria-hidden="true">↗</span></a><div class="mn-meta"><span>CÓRDOBA, ARGENTINA</span><a href="https://instagram.com/ar.nodo" target="_blank" rel="noopener noreferrer">@ar.nodo</a><a href="mailto:ar.nodoestudio@gmail.com">ar.nodoestudio@gmail.com</a></div></div>
 </div>
@@ -540,34 +418,10 @@ a{color:#FFFFFF}a:hover{color:#A0A0A0}
 </div>
 </section>
 
-<!-- ESTUDIO -->
-<section id="estudio" style="background:#FF6400;color:#000000">
-<div style="padding:clamp(80px,9vw,140px) clamp(16px,4.2vw,60px);display:flex;flex-direction:column;gap:clamp(64px,8vw,120px)">
-<div style="display:flex;flex-wrap:wrap;gap:clamp(32px,6vw,96px)">
-<span style="flex:1 1 200px;font-size:11px;font-weight:400;letter-spacing:2.5px">POR QUÉ NODO</span>
-<div style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:28px">
-<h1 style="margin:0;font-size:clamp(30px,3.6vw,54px);font-weight:300;letter-spacing:-0.02em;line-height:1.12">Un nodo es el punto donde algo se une y algo nace.</h1>
-<p style="margin:0;max-width:36em;font-size:18px;font-weight:400;line-height:1.6;color:#1A1A1A">En una planta, es donde brota una rama. En una red, es donde se cruzan las conexiones. En un negocio, es el lugar exacto donde una idea se vuelve real. Nodo es un estudio de diseño y desarrollo que trabaja en ese punto: une estrategia, marca, tecnología y contenido para que cada parte de tu negocio empuje en la misma dirección.</p>
-</div>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:clamp(32px,6vw,96px);padding-top:clamp(40px,5vw,64px);border-top:1px solid rgba(0,0,0,.25)">
-<span style="flex:1 1 200px;font-size:11px;font-weight:400;letter-spacing:2.5px">QUIÉN ESTÁ DETRÁS</span>
-<div style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:24px">
-<p style="margin:0;max-width:30em;font-size:clamp(22px,2.2vw,30px);font-weight:300;line-height:1.35">Soy León Bernal, fundador de Nodo. Tengo 22 años y desde siempre me mueve la misma pregunta: ¿qué hace falta para que una idea funcione de verdad?</p>
-<p style="margin:0;max-width:36em;font-size:18px;font-weight:400;line-height:1.6;color:#1A1A1A">Crecí armando proyectos y emprendimientos propios, y en ese camino aprendí que el talento solo no alcanza: hacen falta orden, identidad y las herramientas correctas. Hoy pongo eso al servicio de otras marcas. Trabajo de cerca, con criterio y con una sola vara: que cada proyecto que sale de Nodo sea algo de lo que sus dueños estén orgullosos.</p>
-<span style="font-size:11px;font-weight:400;letter-spacing:2.5px;margin-top:8px">LEÓN BERNAL — FUNDADOR · SIERRAS CHICAS, CÓRDOBA</span>
-</div>
-</div>
-</div>
-</section>
-
 <!-- TRABAJO -->
-<section id="trabajo" style="padding:clamp(80px,9vw,140px) clamp(16px,4.2vw,60px)">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,4vw,56px)">
-<h2 style="margin:0;font-size:clamp(28px,2.6vw,38px);font-weight:300;letter-spacing:.5px;text-transform:uppercase">Trabajo</h2>
-<span style="font-size:11px;font-weight:400;letter-spacing:2.5px;color:#A0A0A0">ELEGÍ UN PROYECTO PARA VER LA HISTORIA COMPLETA</span>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:clamp(36px,4vw,48px) 20px">
+<section id="trabajo" class="sec">
+<div class="sec-h"><span class="tag">proyectos</span><h2>Proyectos.</h2><p>Casos reales, de punta a punta. Tocá uno para ver la historia completa.</p></div>
+<div class="wk-grid">
 <button type="button" onClick="{{openMeraki}}" class="pcard" aria-label="Ver proyecto Meraki">
 <span class="pc-art" style="background:#203362"><span aria-hidden="true" class="waves" style="position:absolute;inset:0;opacity:.08;background-image:radial-gradient(circle at 50% 100%,transparent 13px,#f5f1ee 14px,transparent 15px,transparent 20px,#f5f1ee 21px,transparent 22px);background-size:40px 20px"></span><img class="lp" src="./assets/4acfaf0b67e61ae769193b5e1026d6a3.png" alt="" style="position:relative;width:min(52%,300px);height:auto;animation-delay:0.1s"><span style="position:absolute;left:20px;bottom:18px;display:flex;gap:6px"><span class="lp" style="width:14px;height:14px;border-radius:50%;background:#203362;animation-delay:0.6s"></span><span class="lp" style="width:14px;height:14px;border-radius:50%;background:#e7541a;animation-delay:0.72s"></span><span class="lp" style="width:14px;height:14px;border-radius:50%;background:#d9bf9a;animation-delay:0.84s"></span><span class="lp" style="width:14px;height:14px;border-radius:50%;background:#f5f1ee;animation-delay:0.96s"></span></span></span>
 <span style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><span style="font-size:clamp(20px,1.8vw,26px);font-weight:300">Meraki</span><span style="font-size:11px;letter-spacing:2px;color:#A0A0A0">IDENTIDAD · WEB DE PEDIDOS</span></span>
@@ -586,72 +440,149 @@ a{color:#FFFFFF}a:hover{color:#A0A0A0}
 </button>
 </div>
 </section>
-
-<!-- SERVICIOS -->
-<section id="servicios" style="padding:clamp(80px,9vw,140px) clamp(16px,4.2vw,60px);border-top:1px solid rgba(255,255,255,.12)">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,4vw,56px)">
-<h2 style="margin:0;font-size:clamp(28px,2.6vw,38px);font-weight:300;letter-spacing:.5px;text-transform:uppercase">Servicios</h2>
-<p style="margin:0;max-width:30em;font-size:15px;line-height:1.6;color:#A0A0A0">Cuatro disciplinas, un mismo estudio. Cada una, en la pantalla donde la van a ver tus clientes.</p>
 </div>
+</x-dc>
+<!-- SERVICIOS -->
+<section id="servicios" class="sec">
+<div class="sec-h"><span class="tag">servicios</span><h2>Qué hacemos.</h2><p>Cuatro disciplinas, un mismo estudio. Cada una, en la pantalla donde la van a ver tus clientes.</p></div>
 <div class="sv-grid">
-<article class="sv-card sv-hi"><div class="sv-txt"><span class="sv-n">01</span><h3>Tecnología</h3><p>Software y sistemas a medida que ordenan cómo trabajás y cómo vendés.</p><ul class="sv-chips"><li>Reservas y turnos</li><li>Webs de pedidos</li><li>Cotizadores</li><li>Paneles con login</li><li>Apps a medida</li></ul></div><div class="sv-stage"><div class="ph "><div class="ph-island"></div><div class="ph-status"><span>9:41</span><span class="ph-sig"><i></i><i></i><i></i></span></div><div class="ph-screen"><div class="bk"><div class="bk-h"><small>RESERVAS</small><b>Elegí tu turno</b></div>
+<article class="sv-card sv-hi"><div class="sv-txt"><div class="sv-top"><span class="sv-n">01</span><a class="pill pill-dark" href="#plan">Ver el plan web <span aria-hidden="true">↗</span></a></div><h3>Tecnología</h3><p>Webs, sistemas y apps a medida que ordenan cómo trabajás y cómo vendés.</p><ul class="sv-chips"><li>Webs de negocio</li><li>Reservas y turnos</li><li>Webs de pedidos</li><li>Cotizadores</li><li>Paneles con login</li><li>Apps a medida</li></ul></div><div class="sv-stage"><div class="ph "><div class="ph-island"></div><div class="ph-status"><span>9:41</span><span class="ph-sig"><i></i><i></i><i></i></span></div><div class="ph-screen"><div class="bk"><div class="bk-h"><small>RESERVAS</small><b>Elegí tu turno</b></div>
 <div class="bk-svc"><span>Servicio</span><b>Corte + barba</b></div>
 <div class="bk-days"><span>Lun<b>2</b></span><span class="on">Mar<b>3</b></span><span>Mié<b>4</b></span><span>Jue<b>5</b></span></div>
 <div class="bk-slots"><span>16:00</span><span>16:30</span><span class="pick">17:00</span><span>17:30</span><span class="off">18:00</span><span>18:30</span></div>
 <div class="bk-btn">Confirmar turno</div>
 <div class="bk-sheet"><span class="bk-ok">✓</span><b>Turno confirmado</b><small>Martes 3 · 17:00</small></div></div></div></div></div></article>
-<article class="sv-card"><div class="sv-txt"><span class="sv-n">02</span><h3>Automatización</h3><p>Procesos que hoy hacés a mano, resueltos solos y conectados entre sí.</p><ul class="sv-chips"><li>Planillas conectadas</li><li>Pedidos a WhatsApp</li><li>Contenido autoadministrable</li><li>Flujos comerciales</li></ul></div><div class="sv-stage"><div class="ph "><div class="ph-island"></div><div class="ph-status"><span>9:41</span><span class="ph-sig"><i></i><i></i><i></i></span></div><div class="ph-screen"><div class="wa"><div class="wa-h"><span class="wa-av">n</span><div><b>Pedidos</b><small>en línea</small></div></div>
+<article class="sv-card"><div class="sv-txt"><div class="sv-top"><span class="sv-n">02</span><a class="pill pill-dark" href="https://wa.me/5493512107095?text=Hola%20Nodo%21%20Quiero%20cotizar%20una%20automatizaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Cotizar <span aria-hidden="true">↗</span></a></div><h3>Automatización</h3><p>Procesos que hoy hacés a mano, resueltos solos y conectados entre sí.</p><ul class="sv-chips"><li>Planillas conectadas</li><li>Pedidos a WhatsApp</li><li>Contenido autoadministrable</li><li>Flujos comerciales</li></ul></div><div class="sv-stage"><div class="ph "><div class="ph-island"></div><div class="ph-status"><span>9:41</span><span class="ph-sig"><i></i><i></i><i></i></span></div><div class="ph-screen"><div class="wa"><div class="wa-h"><span class="wa-av">n</span><div><b>Pedidos</b><small>en línea</small></div></div>
 <div class="wa-body"><span class="wa-day">HOY</span>
 <div class="wa-m wa-in sq" style="--d:0">Hola! Quiero hacer un pedido 🙌</div>
 <div class="wa-m wa-out sq" style="--d:1"><b>Nuevo pedido #0128</b><br>2 × Box clásico<br>Retiro en el local · 20:30</div>
 <div class="wa-m wa-out sq" style="--d:2">Pedido confirmado ✓ Te avisamos cuando esté listo.</div>
 <div class="wa-tag sq" style="--d:3">⚡ Planilla actualizada automáticamente</div></div></div></div></div></div></article>
-<article class="sv-card"><div class="sv-txt"><span class="sv-n">03</span><h3>Marca</h3><p>Identidad con criterio, para que tu negocio se vea como lo que vale.</p><ul class="sv-chips"><li>Estrategia</li><li>Identidad visual</li><li>Manual de marca</li><li>Packaging y etiquetas</li></ul></div><div class="sv-stage"><div class="ph "><div class="ph-island"></div><div class="ph-status"><span>9:41</span><span class="ph-sig"><i></i><i></i><i></i></span></div><div class="ph-screen"><div class="br"><small>MANUAL DE MARCA</small>
+<article class="sv-card"><div class="sv-txt"><div class="sv-top"><span class="sv-n">03</span><a class="pill pill-dark" href="https://wa.me/5493512107095?text=Hola%20Nodo%21%20Quiero%20cotizar%20identidad%20de%20marca%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Cotizar <span aria-hidden="true">↗</span></a></div><h3>Marca</h3><p>Identidad con criterio, para que tu negocio se vea como lo que vale.</p><ul class="sv-chips"><li>Estrategia</li><li>Identidad visual</li><li>Manual de marca</li><li>Packaging y etiquetas</li></ul></div><div class="sv-stage"><div class="ph "><div class="ph-island"></div><div class="ph-status"><span>9:41</span><span class="ph-sig"><i></i><i></i><i></i></span></div><div class="ph-screen"><div class="br"><small>MANUAL DE MARCA</small>
 <div class="br-logo"><span>tu</span><i>marca.</i></div>
 <div class="br-pal"><span style="--c:#FF6400;--d:0"></span><span style="--c:#F2EDE6;--d:1"></span><span style="--c:#2B2B2B;--d:2"></span><span style="--c:#9AA58C;--d:3"></span></div>
 <div class="br-type"><b>Aa</b><div><small>TIPOGRAFÍA</small><span>Principal · Secundaria</span></div></div>
 <div class="br-pack"><span class="br-label">tu<i>marca.</i></span></div></div></div></div></div></article>
-<article class="sv-card"><div class="sv-txt"><span class="sv-n">04</span><h3>Contenido</h3><p>Comunicación que conecta y genera confianza con tus clientes.</p><ul class="sv-chips"><li>Estrategia de redes</li><li>Planificación</li><li>Reels y motion</li><li>Campañas de lanzamiento</li></ul></div><div class="sv-stage"><div class="ph ph-dark"><div class="ph-island"></div><div class="ph-status"><span>9:41</span><span class="ph-sig"><i></i><i></i><i></i></span></div><div class="ph-screen"><div class="rl"><div class="rl-bg"></div>
+<article class="sv-card"><div class="sv-txt"><div class="sv-top"><span class="sv-n">04</span><a class="pill pill-dark" href="https://wa.me/5493512107095?text=Hola%20Nodo%21%20Quiero%20cotizar%20contenido%20para%20redes." target="_blank" rel="noopener noreferrer">Cotizar <span aria-hidden="true">↗</span></a></div><h3>Contenido</h3><p>Comunicación que conecta y genera confianza con tus clientes.</p><ul class="sv-chips"><li>Estrategia de redes</li><li>Planificación</li><li>Reels y motion</li><li>Campañas de lanzamiento</li></ul></div><div class="sv-stage"><div class="ph ph-dark"><div class="ph-island"></div><div class="ph-status"><span>9:41</span><span class="ph-sig"><i></i><i></i><i></i></span></div><div class="ph-screen"><div class="rl"><div class="rl-bg"></div>
 <div class="rl-prog"><i></i></div>
 <div class="rl-cap"><span class="rl-a">3 errores que<br>frenan tus ventas</span><span class="rl-b">El 2 lo comete<br>casi todo el mundo</span></div>
 <div class="rl-side"><span>♥<small>1,2 k</small></span><span>💬<small>86</small></span><span>↗<small>Enviar</small></span></div>
 <div class="rl-foot"><b>@tumarca</b><span>Guardalo para después 📌</span></div></div></div></div></div></article>
 </div>
-<div class="sv-steps">
-<div><span>01</span><b>Diagnóstico</b><p>Entendemos tu negocio y qué necesita de verdad.</p></div>
-<div><span>02</span><b>Propuesta por escrito</b><p>Alcance, entregables y tiempos claros antes de empezar.</p></div>
-<div><span>03</span><b>Entrega y acompañamiento</b><p>Mantenimiento y mejoras después de la entrega.</p></div>
+<div class="pr-steps">
+<div class="pr-step"><span>01</span><b>Diagnóstico</b><p>Entendemos tu negocio y qué necesita de verdad.</p></div>
+<div class="pr-step"><span>02</span><b>Propuesta por escrito</b><p>Alcance, entregables y tiempos claros antes de empezar.</p></div>
+<div class="pr-step"><span>03</span><b>Entrega y acompañamiento</b><p>Mantenimiento y mejoras después de la entrega.</p></div>
+</div>
+</section>
+
+<!-- PLAN WEB -->
+<section id="plan" class="sec">
+<div class="sec-h"><span class="tag">plan web</span><h2>Tu web, por mes.</h2><p>Una web profesional para tu negocio sin pagar todo de golpe. Se cobra sola cada mes y la cancelás cuando quieras.</p></div>
+<div class="plan">
+<div class="plan-card">
+<div class="plan-head"><div><span class="plan-k">PLAN WEB BÁSICA</span><div class="plan-price"><span id="pl-price">Precio a confirmar</span><small id="pl-per"></small></div><span class="plan-alt" id="pl-alt"></span></div>
+<div class="cur" role="group" aria-label="Moneda" id="pl-cur" hidden><button type="button" data-cur="ARS" aria-pressed="true">ARS</button><button type="button" data-cur="USD" aria-pressed="false">USD</button></div></div>
+<ul class="plan-inc" id="pl-inc"></ul>
+<div class="plan-act"><button type="button" class="btn btn-acc" data-open="checkout">Quiero mi web</button><a class="btn btn-ghost" href="https://wa.me/5493512107095?text=Hola%20Nodo%21%20Tengo%20una%20consulta%20sobre%20el%20plan%20web." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></div>
+<p class="plan-note" id="pl-note"></p>
+</div>
+<div class="plan-trust">
+<div class="trust"><span class="ti">🔒</span><div><b>Pago seguro con Mercado Pago</b><p>Tus datos de tarjeta los procesa Mercado Pago. Nodo nunca los ve ni los guarda.</p></div></div>
+<div class="trust"><span class="ti">↻</span><div><b>Débito automático mensual</b><p>Pagás una vez y se renueva solo. Recibís el comprobante de cada cobro.</p></div></div>
+<div class="trust"><span class="ti">✕</span><div><b>Cancelás cuando quieras</b><p>Desde tu cuenta de Mercado Pago, sin trámites.</p></div></div>
+<div class="pay-logos" aria-label="Medios de pago"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>Naranja</span><span>Cordobesa</span><span>Dinero en Mercado Pago</span></div>
+</div>
+</div>
+</section>
+
+<!-- PREGUNTAS -->
+<section id="preguntas" class="sec">
+<div class="sec-h"><span class="tag">preguntas</span><h2>Lo que todos preguntan.</h2></div>
+<div class="faq">
+<details open><summary>¿Cómo arranca un proyecto?</summary><p>Con un diagnóstico de tu negocio: qué hacés, cómo te encuentran, cómo te compran. Con eso te mandamos una propuesta por escrito con alcance, entregables y tiempos claros. Recién ahí empezamos.</p></details>
+<details><summary>¿Cuánto cuesta?</summary><p>Las webs básicas tienen un plan mensual (lo ves en <a href="#plan">Plan web</a>). Sistemas, marca y contenido se cotizan después del diagnóstico, porque cada negocio necesita algo distinto.</p></details>
+<details><summary>¿Usan plantillas?</summary><p>No. Cada proyecto se diseña a medida, con la identidad de tu negocio.</p></details>
+<details><summary>¿Puedo cambiar precios o productos yo solo?</summary><p>Sí. Armamos contenidos autoadministrables: por ejemplo, la carta de Meraki se actualiza desde una planilla en el celular, y Lino cambia sus precios desde su panel.</p></details>
+<details><summary>¿Cómo se paga el plan web?</summary><p>Con Mercado Pago: pagás el primer mes y después se debita solo cada mes, con tarjeta o dinero en cuenta. Lo cancelás cuando quieras desde tu cuenta de Mercado Pago.</p></details>
+<details><summary>¿Qué pasa después de la entrega?</summary><p>Te acompañamos con mantenimiento y mejoras, para que la herramienta siga funcionando a medida que tu negocio crece.</p></details>
+</div>
+<div class="faq-act"><a class="btn btn-dark" href="https://wa.me/5493512107095?text=Hola%20Nodo%21%20Tengo%20una%20consulta." target="_blank" rel="noopener noreferrer">Preguntanos por WhatsApp</a><a class="btn btn-ghost" href="#plan">Ver el plan web</a></div>
+</section>
+
+<!-- ESTUDIO -->
+<section id="estudio" class="sec">
+<div class="st-card">
+<span class="tag tag-light">por qué nodo</span>
+<h2>Un nodo es el punto donde algo se une y algo nace.</h2>
+<p class="st-lead">En una planta, es donde brota una rama. En una red, es donde se cruzan las conexiones. En un negocio, es el lugar exacto donde una idea se vuelve real. Nodo es un estudio de diseño y desarrollo que trabaja en ese punto: une estrategia, marca, tecnología y contenido para que cada parte de tu negocio empuje en la misma dirección.</p>
+<div class="st-who">
+<span class="tag tag-light">quién está detrás</span>
+<p class="st-big">Soy León Bernal, fundador de Nodo. Tengo 22 años y desde siempre me mueve la misma pregunta: ¿qué hace falta para que una idea funcione de verdad?</p>
+<p>Crecí armando proyectos y emprendimientos propios, y en ese camino aprendí que el talento solo no alcanza: hacen falta orden, identidad y las herramientas correctas. Hoy pongo eso al servicio de otras marcas. Trabajo de cerca, con criterio y con una sola vara: que cada proyecto que sale de Nodo sea algo de lo que sus dueños estén orgullosos.</p>
+<span class="st-sign">LEÓN BERNAL — FUNDADOR · SIERRAS CHICAS, CÓRDOBA</span>
+</div>
 </div>
 </section>
 
 <!-- CONTACTO -->
-<section id="contacto" style="border-top:1px solid rgba(255,255,255,.12)">
-<div style="padding:clamp(80px,9vw,140px) clamp(16px,4.2vw,60px);display:flex;flex-direction:column;gap:clamp(40px,5vw,64px)">
-<span style="font-size:11px;font-weight:400;letter-spacing:2.5px;color:#A0A0A0">CONTACTO</span>
-<h2 style="margin:0;font-size:clamp(64px,11vw,180px);font-weight:300;letter-spacing:-0.04em;line-height:.9">Hablemos.</h2>
-<div style="display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.12)">
-<a href="https://wa.me/5493512107095" target="_blank" rel="noopener" class="idx" style="color:#FFFFFF;text-decoration:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.12)"><span style="font-size:11px;font-weight:400;letter-spacing:2.5px;color:#A0A0A0">WHATSAPP</span><span style="font-size:clamp(20px,2vw,28px);font-weight:300">351 210 7095 →</span></a>
-<a href="mailto:ar.nodoestudio@gmail.com" class="idx" style="color:#FFFFFF;text-decoration:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.12)"><span style="font-size:11px;font-weight:400;letter-spacing:2.5px;color:#A0A0A0">MAIL</span><span style="font-size:clamp(20px,2vw,28px);font-weight:300;overflow-wrap:anywhere">ar.nodoestudio@gmail.com →</span></a>
-<a href="https://instagram.com/ar.nodo" target="_blank" rel="noopener" class="idx" style="color:#FFFFFF;text-decoration:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.12)"><span style="font-size:11px;font-weight:400;letter-spacing:2.5px;color:#A0A0A0">INSTAGRAM</span><span style="font-size:clamp(20px,2vw,28px);font-weight:300">@ar.nodo →</span></a>
+<section id="contacto" class="ct">
+<span class="tag tag-light">¿tenés una idea?</span>
+<h2 class="ct-h">Hablemos<span>.</span></h2>
+<div class="ct-grid">
+<div class="ct-phone"><div class="ph ph-dark"><div class="ph-island"></div><div class="ph-status"><span>9:41</span><span class="ph-sig"><i></i><i></i><i></i></span></div><div class="ph-screen"><div class="wa wa-dk"><div class="wa-h"><span class="wa-av">n</span><div><b>Nodo</b><small>en línea</small></div></div><div class="wa-body"><span class="wa-day">HOY</span><div class="wa-m wa-in">¡Hola! 👋 Contanos tu idea: una web, un sistema, tu marca o contenido, y lo vemos juntos.</div></div><a class="wa-input" href="https://wa.me/5493512107095?text=Hola%20Nodo%21%20Tengo%20una%20idea%3A" target="_blank" rel="noopener noreferrer"><span>Escribí tu idea…</span><i aria-hidden="true">↗</i></a></div></div></div></div>
+<div class="ct-cards">
+<a class="ct-main" href="https://wa.me/5493512107095?text=Hola%20Nodo%21%20Tengo%20una%20idea%3A" target="_blank" rel="noopener noreferrer"><small>ESCRIBINOS POR WHATSAPP</small><b>+54 351 210 7095</b><i aria-hidden="true">↗</i></a>
+<div class="ct-sub"><div><small>O POR MAIL</small><span>ar.nodoestudio@gmail.com</span></div><button type="button" class="copy" data-copy="ar.nodoestudio@gmail.com">Copiar</button></div>
+<a class="ct-sub" href="https://instagram.com/ar.nodo" target="_blank" rel="noopener noreferrer"><div><small>INSTAGRAM</small><span>@ar.nodo</span></div><i aria-hidden="true">↗</i></a>
 </div>
 </div>
-
-<!-- FOOTER -->
-<footer style="background:#111111;padding:clamp(64px,6vw,80px) clamp(16px,4.2vw,60px) 32px;display:flex;flex-direction:column;gap:clamp(40px,5vw,64px)">
-<div style="display:flex;justify-content:center">
-<span style="display:flex;flex-direction:column;align-items:center;gap:22px"><svg role="img" aria-label="nodo." viewBox="0 0 360 420" style="width:clamp(140px,13vw,190px);height:auto"><polygon fill="#FFFFFF" points="0,70 170,0 360,56 330,420 40,340"></polygon><text x="316" y="324" text-anchor="end" font-family="Figtree,sans-serif" font-weight="700" font-size="60" letter-spacing="-1.6" fill="#000000">nodo.</text></svg><span style="font-size:15px;font-weight:300;letter-spacing:.02em;color:#D9D9D9">The art of connection.</span></span>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;padding-top:32px;border-top:1px solid rgba(255,255,255,.12);font-size:16px;font-weight:300">
-<div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:400;letter-spacing:2.5px;color:#A0A0A0">CÓRDOBA, ARGENTINA</span><a href="mailto:ar.nodoestudio@gmail.com" class="lnk" style="color:#FFFFFF;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere">ar.nodoestudio@gmail.com</a><a href="https://wa.me/5493512107095" target="_blank" rel="noopener" class="lnk" style="color:#FFFFFF;text-decoration:none">+54 351 210 7095</a></div>
-<div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:400;letter-spacing:2.5px;color:#A0A0A0">REDES</span><a href="https://instagram.com/ar.nodo" target="_blank" rel="noopener" class="lnk" style="color:#FFFFFF;text-decoration:none">Instagram · @ar.nodo</a><a href="https://wa.me/5493512107095" target="_blank" rel="noopener" class="lnk" style="color:#FFFFFF;text-decoration:none">WhatsApp</a></div>
-<nav aria-label="Pie" style="display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:400;letter-spacing:2.5px;color:#A0A0A0">MENÚ</span><a href="#trabajo" class="lnk" style="color:#FFFFFF;text-decoration:none">Trabajo</a><a href="#servicios" class="lnk" style="color:#FFFFFF;text-decoration:none">Servicios</a><a href="#estudio" class="lnk" style="color:#FFFFFF;text-decoration:none">Estudio</a><a href="#contacto" class="lnk" style="color:#FFFFFF;text-decoration:none">Contacto</a></nav>
-</div>
-<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;font-weight:400;letter-spacing:1.5px;color:#A0A0A0"><span>© 2026 NODO ESTUDIO</span><span>HECHO EN CÓRDOBA</span></div>
-</footer>
 </section>
 
+<!-- FOOTER -->
+<footer class="ft">
+<div class="ft-top"><a href="#top" class="hdr-logo ft-logo" aria-label="nodo, inicio"><svg aria-hidden="true" viewBox="0 0 360 420" class="lg-poly"><polygon fill="currentColor" points="0,70 170,0 360,56 330,420 40,340"></polygon></svg><span class="lg-word">nodo.</span></a><p>The art of connection.</p></div>
+<div class="ft-cols">
+<nav aria-label="Estudio"><small>Estudio</small><a href="#trabajo">Proyectos</a><a href="#servicios">Servicios</a><a href="#estudio">Quiénes somos</a><a href="#preguntas">Preguntas</a></nav>
+<nav aria-label="Servicios"><small>Servicios</small><a href="#plan">Plan web</a><a href="#servicios">Tecnología</a><a href="#servicios">Automatización</a><a href="#servicios">Marca y contenido</a></nav>
+<nav aria-label="Contacto"><small>Contacto</small><a href="https://wa.me/5493512107095" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="mailto:ar.nodoestudio@gmail.com">Mail</a><a href="https://instagram.com/ar.nodo" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+<nav aria-label="Legal"><small>Legal</small><a href="terminos.html">Términos y condiciones</a><a href="privacidad.html">Privacidad</a></nav>
 </div>
-</x-dc>
+<div class="ft-bot"><span>© 2026 Nodo Estudio · Sierras Chicas, Córdoba, Argentina</span><a href="#top">Volver arriba ↑</a></div>
+</footer>
+
+<!-- CHECKOUT -->
+<div class="co" id="checkout" hidden>
+<div class="co-bg" data-close></div>
+<div class="co-sheet" role="dialog" aria-modal="true" aria-labelledby="co-t">
+<button type="button" class="co-x" data-close aria-label="Cerrar">✕</button>
+<div class="co-step" data-step="1">
+<span class="plan-k">PLAN WEB BÁSICA · PASO 1 DE 2</span>
+<h3 id="co-t">Tus datos</h3>
+<p class="co-sub">Los usamos para armar tu web y contactarte. Nada más.</p>
+<form id="co-form" novalidate>
+<label>Nombre y apellido<input name="nombre" autocomplete="name" required maxlength="80"></label>
+<label>Nombre del negocio<input name="negocio" autocomplete="organization" required maxlength="80"></label>
+<label>Rubro<select name="rubro" required><option value="">Elegí uno</option><option>Gastronomía</option><option>Comercio / tienda</option><option>Turnos (barbería, estética, salud)</option><option>Alojamiento / cabañas</option><option>Servicios profesionales</option><option>Otro</option></select></label>
+<div class="co-row"><label>WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="351 000 0000"></label>
+<label>Mail<input name="mail" type="email" autocomplete="email" required maxlength="120"></label></div>
+<label class="co-chk"><input type="checkbox" name="tyc" required><span>Leí y acepto los <a href="terminos.html" target="_blank">términos y condiciones</a> y la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>
+<p class="co-err" id="co-err" role="alert"></p>
+<button type="submit" class="btn btn-acc co-go">Continuar</button>
+</form>
+</div>
+<div class="co-step" data-step="2" hidden>
+<span class="plan-k">PASO 2 DE 2</span>
+<h3>Pagá tu suscripción</h3>
+<p class="co-sub" id="co-sum"></p>
+<a class="btn btn-mp" id="co-pay" href="#" target="_blank" rel="noopener noreferrer">Pagar con Mercado Pago</a>
+<p class="co-mini" id="co-mini">🔒 Se abre el pago seguro de Mercado Pago. Débito automático mensual, cancelás cuando quieras.</p>
+<a class="btn btn-ghost" id="co-wa" href="#" target="_blank" rel="noopener noreferrer">Avisar a Nodo por WhatsApp</a>
+</div>
+</div>
+</div>
+<script src="./app.js" defer></script>
+
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6000}}'>
 class Component extends DCLogic {
   constructor(props) {

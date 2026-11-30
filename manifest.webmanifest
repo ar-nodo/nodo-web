@@ -1,0 +1,16 @@
+{
+  "name": "Nodo — Estudio de diseño y desarrollo",
+  "short_name": "Nodo",
+  "description": "Webs, sistemas, marca y contenido para tu negocio. The art of connection.",
+  "lang": "es-AR",
+  "start_url": "/?app=1",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
