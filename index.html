@@ -109,6 +109,131 @@ a{color:#FFFFFF}a:hover{color:#A0A0A0}
 .ff:hover .ff-item,.ff:focus-within .ff-item{opacity:1;transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--r)) scale(1);transition:transform var(--o) var(--sp) calc(var(--i)*var(--st)),opacity 160ms ease calc(var(--i)*var(--st))}
 .ff:hover .ff-drift,.ff:focus-within .ff-drift{animation-play-state:running}
 @keyframes ffDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* MENU */
+.mn-burger{display:inline-flex;flex-direction:column;gap:5px;width:18px}
+.mn-burger i{display:block;height:1px;background:#FFFFFF;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.mn-burger i:last-child{width:11px;margin-left:auto}
+.mn-open:hover .mn-burger i:last-child{transform:scaleX(1.64);transform-origin:right}
+.mn{position:fixed;inset:0;z-index:50;background:#000000;color:#FFFFFF;display:flex;flex-direction:column;padding:14px clamp(16px,4.2vw,60px) calc(28px + env(safe-area-inset-bottom));overflow:hidden;clip-path:inset(0 0 0 0);animation:mnIn .75s cubic-bezier(.76,0,.24,1) both}
+.mn.out{animation:mnOut .55s cubic-bezier(.76,0,.24,1) .12s both}
+@keyframes mnIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes mnOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
+.mn-mark{position:absolute;right:-18vw;bottom:-14vh;width:78vw;max-width:640px;height:auto;fill:none;stroke:rgba(255,255,255,.07);stroke-width:1.2;transform:rotate(-8deg);animation:mnMark 1.6s cubic-bezier(.16,1,.3,1) .2s both;pointer-events:none}
+@keyframes mnMark{from{opacity:0;transform:rotate(-22deg) scale(.9)}to{opacity:1;transform:rotate(-8deg)}}
+.mn-top{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:44px;animation:mnFade .6s ease .35s both}
+.mn-close{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0;border:0;background:transparent;color:#FFFFFF;font-family:inherit;font-size:11px;letter-spacing:2.5px;cursor:pointer}
+.mn-x{position:relative;width:16px;height:16px}
+.mn-x::before,.mn-x::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#FFFFFF;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.mn-x::before{transform:rotate(45deg)}.mn-x::after{transform:rotate(-45deg)}
+.mn-close:hover .mn-x::before{transform:rotate(135deg)}.mn-close:hover .mn-x::after{transform:rotate(45deg)}
+.mn-nav{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.mn-row{display:block;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.1)}
+.mn-row:first-child{border-top:1px solid rgba(255,255,255,.1)}
+.mn-link{display:flex;align-items:baseline;gap:18px;padding:14px 0;color:#FFFFFF;text-decoration:none;transform:translateY(105%);animation:mnUp .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.32s + var(--i)*.07s)}
+.mn.out .mn-link{animation:mnDown .45s cubic-bezier(.7,0,.84,0) both;animation-delay:calc(var(--i)*.03s)}
+@keyframes mnUp{from{transform:translateY(105%)}to{transform:none}}
+@keyframes mnDown{from{transform:none}to{transform:translateY(-105%)}}
+.mn-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6E6E;min-width:22px}
+.mn-word{font-size:clamp(44px,11vw,104px);font-weight:300;letter-spacing:-.03em;line-height:1;transition:transform .6s cubic-bezier(.16,1,.3,1),color .3s ease}
+.mn-arr{margin-left:auto;align-self:center;font-size:22px;opacity:0;transform:translateX(-12px);transition:opacity .3s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.mn-link:hover .mn-word,.mn-link:focus-visible .mn-word{transform:translateX(10px)}
+.mn-link:hover .mn-arr,.mn-link:focus-visible .mn-arr{opacity:1;transform:none}
+.mn-hi .mn-word,.mn-hi .mn-arr{color:#FF6400}
+.mn-foot{position:relative;display:flex;flex-direction:column;gap:18px;animation:mnFade .7s ease .6s both}
+.mn.out .mn-top,.mn.out .mn-foot{animation:mnFadeOut .25s ease both}
+.mn-cta{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:0 20px;border-radius:999px;background:#FFFFFF;color:#000000!important;text-decoration:none;font-size:15px;font-weight:500}
+.mn-meta{display:flex;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;font-size:11px;letter-spacing:2px;color:#A0A0A0}
+.mn-meta a{color:#A0A0A0;text-decoration:none}
+@keyframes mnFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes mnFadeOut{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mn,.mn.out,.mn-link,.mn.out .mn-link,.mn-mark,.mn-top,.mn-foot{animation-duration:.01s!important;animation-delay:0s!important}}
+/* SERVICIOS */
+.sv-grid{display:grid;grid-template-columns:1fr;gap:clamp(16px,2vw,24px)}
+@media (min-width:900px){.sv-grid{grid-template-columns:1fr 1fr}}
+.sv-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:linear-gradient(180deg,#0E0E0E,#070707);border:1px solid rgba(255,255,255,.09);transition:border-color .5s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.sv-card:hover{border-color:rgba(255,255,255,.22);transform:translateY(-4px)}
+.sv-hi{border-color:rgba(255,100,0,.35)}
+.sv-txt{padding:clamp(24px,3vw,36px) clamp(22px,3vw,36px) 0;display:flex;flex-direction:column;gap:12px}
+.sv-n{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:#FF6400}
+.sv-txt h3{margin:0;font-size:clamp(30px,3vw,42px);font-weight:300;letter-spacing:-.02em}
+.sv-txt p{margin:0;max-width:30em;font-size:15px;line-height:1.6;color:#BDBDBD}
+.sv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.sv-chips li{padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#A0A0A0}
+.sv-stage{position:relative;height:clamp(380px,34vw,420px);margin-top:28px;display:flex;justify-content:center;overflow:hidden}
+.sv-stage::before{content:"";position:absolute;left:50%;top:40%;width:340px;height:340px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,100,0,.16),transparent 65%);pointer-events:none}
+.ph{position:relative;width:236px;height:500px;flex:none;border-radius:42px;padding:9px;background:#1C1C1E;box-shadow:inset 0 0 0 1.5px #3A3A3C,0 30px 60px rgba(0,0,0,.6);transform:translateY(16px);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.sv-card:hover .ph{transform:translateY(0)}
+.ph-screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:#F4F2EE;color:#111;font-size:12px}
+.ph-island{position:absolute;z-index:3;top:18px;left:50%;width:74px;height:22px;transform:translateX(-50%);border-radius:20px;background:#000}
+.ph-status{position:absolute;z-index:2;top:20px;left:30px;right:26px;display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#111}
+.ph-dark .ph-status{color:#FFF}
+.ph-sig{display:flex;align-items:flex-end;gap:2px}.ph-sig i{width:3px;background:currentColor;border-radius:1px}.ph-sig i:nth-child(1){height:5px}.ph-sig i:nth-child(2){height:7px}.ph-sig i:nth-child(3){height:9px}
+/* reservas */
+.bk{position:relative;height:100%;padding:52px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.bk-h small,.br small{font-size:9px;letter-spacing:1.6px;color:#8A8A8A}
+.bk-h b{display:block;margin-top:3px;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.bk-svc{display:flex;justify-content:space-between;padding:11px 12px;border-radius:12px;background:#FFF;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.bk-svc span{color:#8A8A8A}
+.bk-days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bk-days span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border-radius:11px;background:#FFF;font-size:10px;color:#8A8A8A}
+.bk-days b{font-size:15px;color:#111}
+.bk-days .on{background:#111;color:#BBB}.bk-days .on b{color:#FFF}
+.bk-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bk-slots span{padding:9px 0;text-align:center;border-radius:10px;background:#FFF;font-weight:500}
+.bk-slots .off{color:#C4C4C4;text-decoration:line-through}
+.bk-slots .pick{animation:bkPick 6s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes bkPick{0%,18%{background:#FFF;color:#111}24%,90%{background:#FF6400;color:#FFF}97%,100%{background:#FFF;color:#111}}
+.bk-btn{margin-top:auto;padding:13px;text-align:center;border-radius:14px;background:#111;color:#FFF;font-weight:600}
+.bk-sheet{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 12px 22px;border-radius:26px;background:#FFF;box-shadow:0 -10px 30px rgba(0,0,0,.12);animation:bkSheet 6s cubic-bezier(.16,1,.3,1) infinite}
+.bk-sheet b{font-size:15px}.bk-sheet small{color:#8A8A8A}
+.bk-ok{display:grid;place-items:center;width:38px;height:38px;margin-bottom:4px;border-radius:50%;background:#FF6400;color:#FFF;font-size:18px}
+@keyframes bkSheet{0%,38%{transform:translateY(130%)}46%,88%{transform:none}96%,100%{transform:translateY(130%)}}
+/* whatsapp */
+.wa{height:100%;display:flex;flex-direction:column;background:#ECE5DD}
+.wa-h{display:flex;align-items:center;gap:9px;padding:50px 14px 10px;background:#F7F7F7;border-bottom:1px solid #DDD}
+.wa-h b{display:block;font-size:13px}.wa-h small{font-size:10px;color:#25A35A}
+.wa-av{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#111;color:#FFF;font-weight:700}
+.wa-body{flex:1;display:flex;flex-direction:column;gap:7px;padding:12px 10px}
+.wa-day{align-self:center;padding:3px 9px;border-radius:7px;background:#E1F2FB;font-size:9px;letter-spacing:1px;color:#555}
+.wa-m{max-width:84%;padding:8px 10px;border-radius:10px;line-height:1.45;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.wa-in{align-self:flex-start;background:#FFF}
+.wa-out{align-self:flex-end;background:#DCF8C6}
+.wa-tag{align-self:center;margin-top:4px;padding:6px 11px;border-radius:999px;background:#111;color:#FFF;font-size:10.5px}
+.sq{opacity:0;animation:sq 8s cubic-bezier(.16,1,.3,1) infinite;animation-delay:calc(var(--d)*.9s)}
+@keyframes sq{0%{opacity:0;transform:translateY(10px) scale(.96)}6%,80%{opacity:1;transform:none}88%,100%{opacity:0;transform:translateY(-4px)}}
+/* marca */
+.br{height:100%;padding:54px 16px 16px;display:flex;flex-direction:column;gap:12px;background:#F2EDE6}
+.br-logo{display:flex;align-items:baseline;justify-content:center;gap:4px;padding:26px 0;border-radius:16px;background:#2B2B2B;color:#F2EDE6;font-size:30px;letter-spacing:-.03em}
+.br-logo span{font-weight:300}.br-logo i{font-style:normal;font-weight:700;color:#FF6400}
+.br-pal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.br-pal span{height:46px;border-radius:10px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transform-origin:bottom;animation:brPal 6s cubic-bezier(.16,1,.3,1) infinite;animation-delay:calc(var(--d)*.12s)}
+@keyframes brPal{0%,6%{transform:scaleY(.2);opacity:0}16%,90%{transform:none;opacity:1}100%{opacity:0}}
+.br-type{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#FFF}
+.br-type b{font-size:30px;font-weight:300}.br-type span{display:block;font-size:11px}
+.br-pack{flex:1;display:grid;place-items:center;border-radius:14px;background:repeating-linear-gradient(45deg,#E6DED3 0 8px,#EDE6DC 8px 16px)}
+.br-label{padding:12px 18px;border-radius:50%/40%;background:#FF6400;color:#FFF;font-size:16px;transform:rotate(-6deg);animation:brLab 6s ease-in-out infinite}
+.br-label i{font-style:normal;font-weight:700}
+@keyframes brLab{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-2deg) translateY(-3px)}}
+/* reel */
+.rl{position:relative;height:100%;color:#FFF;background:#111}
+.rl-bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 30% 20%,#FF6400 0%,#7A2A00 45%,#120700 100%);animation:rlBg 8s ease-in-out infinite alternate}
+@keyframes rlBg{to{filter:hue-rotate(-18deg) brightness(.9)}}
+.rl-prog{position:absolute;z-index:2;top:46px;left:14px;right:14px;height:2px;border-radius:2px;background:rgba(255,255,255,.3)}
+.rl-prog i{display:block;height:100%;background:#FFF;transform-origin:left;animation:prog 8s linear infinite}
+.rl-cap{position:absolute;left:16px;right:52px;top:42%;font-size:21px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.rl-a,.rl-b{position:absolute;left:0;top:0}
+.rl-a{animation:rlA 8s ease infinite}.rl-b{opacity:0;animation:rlB 8s ease infinite}
+@keyframes rlA{0%,44%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-12px)}}
+@keyframes rlB{0%,48%{opacity:0;transform:translateY(12px)}54%,94%{opacity:1;transform:none}100%{opacity:0}}
+.rl-side{position:absolute;right:10px;bottom:96px;display:flex;flex-direction:column;gap:16px;font-size:19px;text-align:center}
+.rl-side small{display:block;font-size:9px}
+.rl-foot{position:absolute;left:16px;right:16px;bottom:56px;display:flex;flex-direction:column;gap:3px;font-size:11.5px}
+/* pasos */
+.sv-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px);padding-top:28px;border-top:1px solid rgba(255,255,255,.12)}
+.sv-steps span{font-family:'JetBrains Mono',monospace;font-size:11px;color:#FF6400}
+.sv-steps b{display:block;margin:8px 0 6px;font-size:18px;font-weight:400}
+.sv-steps p{margin:0;font-size:14px;line-height:1.6;color:#A0A0A0}
+@media (prefers-reduced-motion:reduce){.sv-card *{animation:none!important}.sq,.br-pal span{opacity:1}.bk-sheet{transform:translateY(130%)}}
 .navd{display:flex}
 .menub{display:none!important}
 @media (max-width:900px){.navd{display:none}.menub{display:inline-flex!important;align-items:center}.hide-sm{display:none}}
@@ -217,24 +342,24 @@ a{color:#FFFFFF}a:hover{color:#A0A0A0}
 <nav aria-label="Secciones" class="navd" style="align-items:center;gap:clamp(20px,2.6vw,40px);font-size:11px;font-weight:400;letter-spacing:2.5px"><a href="#trabajo" class="lnk" style="color:#FFFFFF;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">TRABAJO</a><a href="#servicios" class="lnk" style="color:#FFFFFF;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">SERVICIOS</a><a href="#estudio" class="lnk" style="color:#FFFFFF;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">ESTUDIO</a></nav>
 <div style="grid-column:3;display:flex;justify-content:flex-end;align-items:center;gap:clamp(16px,3vw,40px)">
 <a href="#contacto" class="lnk" style="color:#FFFFFF;text-decoration:none;font-size:11px;font-weight:400;letter-spacing:2.5px;min-height:44px;display:inline-flex;align-items:center">HABLEMOS</a>
-<button type="button" onClick="{{openMenu}}" class="lnk menub" style="font-family:inherit;font-size:11px;font-weight:400;letter-spacing:2.5px;background:transparent;color:#FFFFFF;border:0;padding:0;min-height:44px;cursor:pointer">MENÚ</button>
+<button type="button" onClick="{{openMenu}}" class="lnk menub mn-open" aria-label="Abrir menú" style="font-family:inherit;font-size:11px;font-weight:400;letter-spacing:2.5px;background:transparent;color:#FFFFFF;border:0;padding:0;min-height:44px;cursor:pointer;gap:10px">MENÚ<span class="mn-burger" aria-hidden="true"><i></i><i></i></span></button>
 </div>
 </header>
 
 <!-- MENU OVERLAY -->
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-label="Menú" style="position:fixed;inset:0;z-index:50;background:#000000;color:#FFFFFF;display:flex;flex-direction:column;padding:32px clamp(16px,4.2vw,60px)">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<span style="display:flex;align-items:center;gap:10px"><svg aria-hidden="true" viewBox="0 0 360 420" style="width:19px;height:auto;display:block"><polygon fill="#FFFFFF" points="0,70 170,0 360,56 330,420 40,340"></polygon></svg><span style="font-family:Figtree,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.03em;color:#FFFFFF;line-height:1">nodo.</span></span>
-<button type="button" onClick="{{closeMenu}}" class="lnk" style="font-family:inherit;font-size:11px;font-weight:400;letter-spacing:2.5px;background:transparent;color:#FFFFFF;border:0;padding:0;min-height:44px;cursor:pointer">CERRAR</button>
+<div role="dialog" aria-modal="true" aria-label="Menú" class="{{menuCls}}">
+<svg class="mn-mark" aria-hidden="true" viewBox="0 0 360 420"><polygon points="0,70 170,0 360,56 330,420 40,340"></polygon></svg>
+<div class="mn-top"><span style="display:flex;align-items:center;gap:10px"><svg aria-hidden="true" viewBox="0 0 360 420" style="width:19px;height:auto;display:block"><polygon fill="#FFFFFF" points="0,70 170,0 360,56 330,420 40,340"></polygon></svg><span style="font-family:Figtree,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.03em;color:#FFFFFF;line-height:1">nodo.</span></span>
+<button type="button" onClick="{{closeMenu}}" class="mn-close" aria-label="Cerrar menú"><span>CERRAR</span><span class="mn-x" aria-hidden="true"></span></button>
 </div>
-<nav aria-label="Principal" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px">
-<a href="#trabajo" onClick="{{closeMenu}}" class="lnk" style="color:#FFFFFF;text-decoration:none;font-size:clamp(44px,8vw,112px);font-weight:300;letter-spacing:-0.02em;line-height:1.05">Trabajo</a>
-<a href="#servicios" onClick="{{closeMenu}}" class="lnk" style="color:#FFFFFF;text-decoration:none;font-size:clamp(44px,8vw,112px);font-weight:300;letter-spacing:-0.02em;line-height:1.05">Servicios</a>
-<a href="#estudio" onClick="{{closeMenu}}" class="lnk" style="color:#FFFFFF;text-decoration:none;font-size:clamp(44px,8vw,112px);font-weight:300;letter-spacing:-0.02em;line-height:1.05">Estudio</a>
-<a href="#contacto" onClick="{{closeMenu}}" class="lnk" style="color:#FF6400;text-decoration:none;font-size:clamp(44px,8vw,112px);font-weight:300;letter-spacing:-0.02em;line-height:1.05">Hablemos</a>
+<nav aria-label="Principal" class="mn-nav">
+<span class="mn-row"><a href="#trabajo" onClick="{{closeMenu}}" class="mn-link" style="--i:0"><span class="mn-num">01</span><span class="mn-word">Trabajo</span><span class="mn-arr" aria-hidden="true">→</span></a></span>
+<span class="mn-row"><a href="#servicios" onClick="{{closeMenu}}" class="mn-link" style="--i:1"><span class="mn-num">02</span><span class="mn-word">Servicios</span><span class="mn-arr" aria-hidden="true">→</span></a></span>
+<span class="mn-row"><a href="#estudio" onClick="{{closeMenu}}" class="mn-link" style="--i:2"><span class="mn-num">03</span><span class="mn-word">Estudio</span><span class="mn-arr" aria-hidden="true">→</span></a></span>
+<span class="mn-row"><a href="#contacto" onClick="{{closeMenu}}" class="mn-link mn-hi" style="--i:3"><span class="mn-num">04</span><span class="mn-word">Hablemos</span><span class="mn-arr" aria-hidden="true">→</span></a></span>
 </nav>
-<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;letter-spacing:2px;color:#A0A0A0"><span>CÓRDOBA, ARGENTINA</span><span>@ar.nodo · ar.nodoestudio@gmail.com</span></div>
+<div class="mn-foot"><a href="https://wa.me/5493512107095" target="_blank" rel="noopener noreferrer" class="mn-cta">Escribinos por WhatsApp <span aria-hidden="true">↗</span></a><div class="mn-meta"><span>CÓRDOBA, ARGENTINA</span><a href="https://instagram.com/ar.nodo" target="_blank" rel="noopener noreferrer">@ar.nodo</a><a href="mailto:ar.nodoestudio@gmail.com">ar.nodoestudio@gmail.com</a></div></div>
 </div>
 </sc-if>
 
@@ -466,15 +591,37 @@ a{color:#FFFFFF}a:hover{color:#A0A0A0}
 <section id="servicios" style="padding:clamp(80px,9vw,140px) clamp(16px,4.2vw,60px);border-top:1px solid rgba(255,255,255,.12)">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,4vw,56px)">
 <h2 style="margin:0;font-size:clamp(28px,2.6vw,38px);font-weight:300;letter-spacing:.5px;text-transform:uppercase">Servicios</h2>
-<p style="margin:0;max-width:30em;font-size:15px;line-height:1.6;color:#A0A0A0">Cuatro disciplinas, un mismo estudio. Las combinamos según lo que tu negocio necesita.</p>
+<p style="margin:0;max-width:30em;font-size:15px;line-height:1.6;color:#A0A0A0">Cuatro disciplinas, un mismo estudio. Cada una, en la pantalla donde la van a ver tus clientes.</p>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(32px,4vw,48px)">
-<div style="display:flex;flex-direction:column;gap:16px;padding-top:20px;border-top:1px solid #FF6400"><span style="font-size:11px;letter-spacing:2.5px;color:#FF6400">01</span><h3 style="margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:300">Tecnología</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#BDBDBD">Software y sistemas a medida que ordenan cómo trabajás y cómo vendés.</p><ul style="margin:0;padding:0;list-style:none;font-size:15px;color:#A0A0A0"><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Sistemas de reservas y turnos</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Webs de pedidos y catálogos</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Cotizadores y calculadoras</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Paneles privados con login</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Webs y apps a medida</li></ul></div>
-<div style="display:flex;flex-direction:column;gap:16px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25)"><span style="font-size:11px;letter-spacing:2.5px;color:#A0A0A0">02</span><h3 style="margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:300">Automatización</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#BDBDBD">Procesos que hoy hacés a mano, resueltos solos y conectados entre sí.</p><ul style="margin:0;padding:0;list-style:none;font-size:15px;color:#A0A0A0"><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Integración con planillas</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Pedidos y avisos a WhatsApp</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Contenidos autoadministrables</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Flujos comerciales</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Herramientas internas</li></ul></div>
-<div style="display:flex;flex-direction:column;gap:16px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25)"><span style="font-size:11px;letter-spacing:2.5px;color:#A0A0A0">03</span><h3 style="margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:300">Marca</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#BDBDBD">Identidad con criterio, para que tu negocio se vea como lo que vale.</p><ul style="margin:0;padding:0;list-style:none;font-size:15px;color:#A0A0A0"><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Estrategia y posicionamiento</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Identidad visual</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Manual de marca</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Packaging y etiquetas</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Piezas gráficas</li></ul></div>
-<div style="display:flex;flex-direction:column;gap:16px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25)"><span style="font-size:11px;letter-spacing:2.5px;color:#A0A0A0">04</span><h3 style="margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:300">Contenido</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#BDBDBD">Comunicación que conecta y genera confianza con tus clientes.</p><ul style="margin:0;padding:0;list-style:none;font-size:15px;color:#A0A0A0"><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Estrategia de redes</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Planificación de contenidos</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Reels y motion graphics</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Videos promocionales</li><li style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">Campañas de lanzamiento</li></ul></div>
+<div class="sv-grid">
+<article class="sv-card sv-hi"><div class="sv-txt"><span class="sv-n">01</span><h3>Tecnología</h3><p>Software y sistemas a medida que ordenan cómo trabajás y cómo vendés.</p><ul class="sv-chips"><li>Reservas y turnos</li><li>Webs de pedidos</li><li>Cotizadores</li><li>Paneles con login</li><li>Apps a medida</li></ul></div><div class="sv-stage"><div class="ph "><div class="ph-island"></div><div class="ph-status"><span>9:41</span><span class="ph-sig"><i></i><i></i><i></i></span></div><div class="ph-screen"><div class="bk"><div class="bk-h"><small>RESERVAS</small><b>Elegí tu turno</b></div>
+<div class="bk-svc"><span>Servicio</span><b>Corte + barba</b></div>
+<div class="bk-days"><span>Lun<b>2</b></span><span class="on">Mar<b>3</b></span><span>Mié<b>4</b></span><span>Jue<b>5</b></span></div>
+<div class="bk-slots"><span>16:00</span><span>16:30</span><span class="pick">17:00</span><span>17:30</span><span class="off">18:00</span><span>18:30</span></div>
+<div class="bk-btn">Confirmar turno</div>
+<div class="bk-sheet"><span class="bk-ok">✓</span><b>Turno confirmado</b><small>Martes 3 · 17:00</small></div></div></div></div></div></article>
+<article class="sv-card"><div class="sv-txt"><span class="sv-n">02</span><h3>Automatización</h3><p>Procesos que hoy hacés a mano, resueltos solos y conectados entre sí.</p><ul class="sv-chips"><li>Planillas conectadas</li><li>Pedidos a WhatsApp</li><li>Contenido autoadministrable</li><li>Flujos comerciales</li></ul></div><div class="sv-stage"><div class="ph "><div class="ph-island"></div><div class="ph-status"><span>9:41</span><span class="ph-sig"><i></i><i></i><i></i></span></div><div class="ph-screen"><div class="wa"><div class="wa-h"><span class="wa-av">n</span><div><b>Pedidos</b><small>en línea</small></div></div>
+<div class="wa-body"><span class="wa-day">HOY</span>
+<div class="wa-m wa-in sq" style="--d:0">Hola! Quiero hacer un pedido 🙌</div>
+<div class="wa-m wa-out sq" style="--d:1"><b>Nuevo pedido #0128</b><br>2 × Box clásico<br>Retiro en el local · 20:30</div>
+<div class="wa-m wa-out sq" style="--d:2">Pedido confirmado ✓ Te avisamos cuando esté listo.</div>
+<div class="wa-tag sq" style="--d:3">⚡ Planilla actualizada automáticamente</div></div></div></div></div></div></article>
+<article class="sv-card"><div class="sv-txt"><span class="sv-n">03</span><h3>Marca</h3><p>Identidad con criterio, para que tu negocio se vea como lo que vale.</p><ul class="sv-chips"><li>Estrategia</li><li>Identidad visual</li><li>Manual de marca</li><li>Packaging y etiquetas</li></ul></div><div class="sv-stage"><div class="ph "><div class="ph-island"></div><div class="ph-status"><span>9:41</span><span class="ph-sig"><i></i><i></i><i></i></span></div><div class="ph-screen"><div class="br"><small>MANUAL DE MARCA</small>
+<div class="br-logo"><span>tu</span><i>marca.</i></div>
+<div class="br-pal"><span style="--c:#FF6400;--d:0"></span><span style="--c:#F2EDE6;--d:1"></span><span style="--c:#2B2B2B;--d:2"></span><span style="--c:#9AA58C;--d:3"></span></div>
+<div class="br-type"><b>Aa</b><div><small>TIPOGRAFÍA</small><span>Principal · Secundaria</span></div></div>
+<div class="br-pack"><span class="br-label">tu<i>marca.</i></span></div></div></div></div></div></article>
+<article class="sv-card"><div class="sv-txt"><span class="sv-n">04</span><h3>Contenido</h3><p>Comunicación que conecta y genera confianza con tus clientes.</p><ul class="sv-chips"><li>Estrategia de redes</li><li>Planificación</li><li>Reels y motion</li><li>Campañas de lanzamiento</li></ul></div><div class="sv-stage"><div class="ph ph-dark"><div class="ph-island"></div><div class="ph-status"><span>9:41</span><span class="ph-sig"><i></i><i></i><i></i></span></div><div class="ph-screen"><div class="rl"><div class="rl-bg"></div>
+<div class="rl-prog"><i></i></div>
+<div class="rl-cap"><span class="rl-a">3 errores que<br>frenan tus ventas</span><span class="rl-b">El 2 lo comete<br>casi todo el mundo</span></div>
+<div class="rl-side"><span>♥<small>1,2 k</small></span><span>💬<small>86</small></span><span>↗<small>Enviar</small></span></div>
+<div class="rl-foot"><b>@tumarca</b><span>Guardalo para después 📌</span></div></div></div></div></div></article>
 </div>
-<p style="margin:clamp(40px,5vw,64px) 0 0;max-width:42em;font-size:15px;line-height:1.6;color:#A0A0A0">Cada proyecto empieza con un diagnóstico de tu negocio y una propuesta por escrito, con alcance y tiempos claros. Después de la entrega, te acompañamos con mantenimiento y mejoras.</p>
+<div class="sv-steps">
+<div><span>01</span><b>Diagnóstico</b><p>Entendemos tu negocio y qué necesita de verdad.</p></div>
+<div><span>02</span><b>Propuesta por escrito</b><p>Alcance, entregables y tiempos claros antes de empezar.</p></div>
+<div><span>03</span><b>Entrega y acompañamiento</b><p>Mantenimiento y mejoras después de la entrega.</p></div>
+</div>
 </section>
 
 <!-- CONTACTO -->
@@ -845,6 +992,8 @@ void main() {
     };
   }
   componentDidMount() {
+    this.mnKey = (e) => { if (e.key === 'Escape' && this.state.menuOpen) { document.documentElement.style.overflow = ''; this.setState({ menuOut: true }); this.mnT = setTimeout(() => this.setState({ menuOpen: false, menuOut: false }), 700); } };
+    window.addEventListener('keydown', this.mnKey);
     if (this.grainCanvas && !this.grainStop) this.grainStop = this.initGrain(this.grainCanvas);
     if (this.constCanvas && this.markEl && !this.constStop) this.constStop = this.initConst(this.constCanvas, this.markEl);
     this.initSteps();
@@ -1113,8 +1262,9 @@ void main() {
       skip: () => { clearTimeout(this.introA); clearTimeout(this.introB); this.setState({ phase: 'done' }); },
       grainRef: (el) => { this.grainCanvas = el; },
       menuOpen: s.menuOpen,
-      openMenu: () => this.setState({ menuOpen: true }),
-      closeMenu: () => this.setState({ menuOpen: false }),
+      menuCls: s.menuOut ? 'mn out' : 'mn',
+      openMenu: () => { clearTimeout(this.mnT); document.documentElement.style.overflow = 'hidden'; this.setState({ menuOpen: true, menuOut: false }); },
+      closeMenu: () => { if (!this.state.menuOpen || this.state.menuOut) return; document.documentElement.style.overflow = ''; this.setState({ menuOut: true }); this.mnT = setTimeout(() => this.setState({ menuOpen: false, menuOut: false }), 700); },
       sent: s.sent,
       notSent: !s.sent,
       isStep1: s.step === 1,
