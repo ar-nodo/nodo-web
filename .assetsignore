@@ -1,5 +1,6 @@
 .git
-wrangler.jsonc
-netlify.toml
-README.md
 .gitignore
+wrangler.jsonc
+README.md
+_borrar
+.DS_Store
