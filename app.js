@@ -6,12 +6,12 @@
      precioMes: número en pesos por mes (ej. 25000) — solo para mostrar en la página
      mesesInicio: meses que se pagan por adelantado al contratar
      whopPlanId: ID del plan en Whop (ej. "plan_AbC123") — activa el pago incrustado */
-  var PLAN = { precioMes: null, mesesInicio: 3, whopPlanId: null };
+  var PLAN = { precioMes: 29.99, mesesInicio: 3, whopPlanId: 'plan_FFIAYpJzwgm8Z' };
   var WA = '5493512107095';
 
   function $(q, r) { return (r || document).querySelector(q); }
   function $$(q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); }
-  function ars(n) { return '$' + Math.round(n).toLocaleString('es-AR'); }
+  function ars(n) { return 'US$ ' + (Math.round(n * 100) / 100).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
   /* ----- ventana de servicios (Mac / iPhone) ----- */
   function showPane(id) {
