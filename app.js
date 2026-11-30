@@ -3,11 +3,10 @@
   'use strict';
 
   /* ===== PLAN WEB — completar con los datos reales =====
-     precioMes: número en pesos por mes (ej. 25000)
-     mesesInicio: meses que se pagan por adelantado al contratar (Rayyan usa 3)
-     linkPago: link de Mercado Pago para el primer pago (meses por adelantado)
-     linkSuscripcion: link del plan de suscripción de Mercado Pago (cobro mensual desde el mes siguiente) */
-  var PLAN = { precioMes: null, mesesInicio: 3, linkPago: null, linkSuscripcion: null };
+     precioMes: número en pesos por mes (ej. 25000) — solo para mostrar en la página
+     mesesInicio: meses que se pagan por adelantado al contratar
+     whopPlanId: ID del plan en Whop (ej. "plan_AbC123") — activa el pago incrustado */
+  var PLAN = { precioMes: null, mesesInicio: 3, whopPlanId: null };
   var WA = '5493512107095';
 
   function $(q, r) { return (r || document).querySelector(q); }
@@ -35,29 +34,55 @@
     $$('[data-plan="desde"]').forEach(function (el) { el.textContent = PLAN.mesesInicio + 1; });
   }
   function clean(v) { return String(v || '').replace(/[<>]/g, '').trim().slice(0, 300); }
+  function leadMsg(d) {
+    var l = ['Hola Nodo! Quiero el Plan Web.', '', '— MIS DATOS', 'Nombre: ' + d.nombre, 'Correo: ' + d.mail, '', '— MI NEGOCIO', 'Negocio: ' + d.negocio, 'Rubro: ' + d.rubro, 'Ciudad: ' + d.ciudad];
+    if (d.instagram) l.push('Instagram: ' + d.instagram);
+    if (d.material) l.push('Carta/catálogo/web actual: ' + d.material);
+    if (d.cuenta) l.push('Sobre el negocio: ' + d.cuenta);
+    l.push('Dominio: ' + d.dominio, '', '— CONTACTO', 'WhatsApp: ' + d.whatsapp);
+    if (d.wapedidos) l.push('WhatsApp de pedidos: ' + d.wapedidos);
+    l.push('', 'Acepté los términos del plan y la política de privacidad.');
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(l.join('\n'));
+  }
+  function loadWhop() {
+    if (document.querySelector('script[src*="js.whop.com"]')) return;
+    var sc = document.createElement('script'); sc.async = true; sc.src = 'https://js.whop.com/static/checkout/loader.js'; document.head.appendChild(sc);
+  }
   function submitPlan(e) {
     e.preventDefault();
     var f = e.target, err = $('#pf-err'), d = {};
     ['nombre', 'mail', 'negocio', 'rubro', 'ciudad', 'instagram', 'material', 'cuenta', 'dominio', 'whatsapp', 'wapedidos'].forEach(function (k) { if (f[k]) d[k] = clean(f[k].value); });
-    if (!d.nombre || !d.mail || !d.negocio || !d.rubro || !d.ciudad || !d.whatsapp || !d.dominio) { err.textContent = 'Completá los campos obligatorios.'; return; }
+    if (!d.nombre || !d.mail || !d.negocio || !d.rubro || !d.ciudad || !d.whatsapp) { err.textContent = 'Completá los campos obligatorios.'; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.mail)) { err.textContent = 'Revisá el correo.'; return; }
     if (d.whatsapp.replace(/\D/g, '').length < 8) { err.textContent = 'Revisá tu WhatsApp.'; return; }
     if (!f.tyc.checked) { err.textContent = 'Tenés que aceptar los términos del plan.'; return; }
     err.textContent = '';
-    var lines = ['Hola Nodo! Quiero el Plan Web.', '', '— MIS DATOS', 'Nombre: ' + d.nombre, 'Correo: ' + d.mail, '', '— MI NEGOCIO', 'Negocio: ' + d.negocio, 'Rubro: ' + d.rubro, 'Ciudad: ' + d.ciudad];
-    if (d.instagram) lines.push('Instagram: ' + d.instagram);
-    if (d.material) lines.push('Carta/catálogo/web actual: ' + d.material);
-    if (d.cuenta) lines.push('Sobre el negocio: ' + d.cuenta);
-    lines.push('Dominio: ' + d.dominio, '', '— CONTACTO', 'WhatsApp: ' + d.whatsapp);
-    if (d.wapedidos) lines.push('WhatsApp de pedidos: ' + d.wapedidos);
-    lines.push('', 'Acepto los términos del plan y la política de privacidad.');
-    var wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
-    var box = $('#pf-done'); f.hidden = true; box.hidden = false;
-    $('#pf-wa').href = wa;
-    var pay = $('#pf-pay');
-    if (PLAN.linkPago) { pay.href = PLAN.linkPago; pay.hidden = false; $('#pf-msg').textContent = 'Pagá tus primeros ' + PLAN.mesesInicio + ' meses con Mercado Pago. Usá el correo ' + d.mail + '. Después mandanos tus datos por WhatsApp y agendamos la reunión de inicio.'; }
-    else { pay.hidden = true; $('#pf-msg').textContent = 'Mandanos tus datos por WhatsApp y te respondemos con el link de pago de Mercado Pago para tus primeros ' + PLAN.mesesInicio + ' meses.'; }
-    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var wa = leadMsg(d);
+    try { sessionStorage.setItem('nodo-lead', wa); } catch (x) {}
+    f.hidden = true;
+    var step = $('#pf-pay-step'); step.hidden = false;
+    $('#pf-email').textContent = d.mail;
+    var box = $('#whop-box'); box.innerHTML = '';
+    if (PLAN.whopPlanId) {
+      $('#pf-nopay').hidden = true;
+      var el = document.createElement('div');
+      el.setAttribute('data-whop-checkout-plan-id', PLAN.whopPlanId);
+      el.setAttribute('data-whop-checkout-theme', 'light');
+      el.setAttribute('data-whop-checkout-prefill-email', d.mail);
+      el.setAttribute('data-whop-checkout-prefill-name', d.nombre);
+      el.setAttribute('data-whop-checkout-return-url', location.origin + location.pathname + '?pago=ok#pedir');
+      box.appendChild(el); loadWhop();
+    } else {
+      $('#pf-nopay').hidden = false; $('#pf-wa').href = wa;
+    }
+    $('#pedir').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function paidReturn() {
+    if (!/[?&]pago=ok/.test(location.search)) return;
+    var f = $('#plan-form'); if (!f) return;
+    var wa = null; try { wa = sessionStorage.getItem('nodo-lead'); } catch (x) {}
+    f.hidden = true; var step = $('#pf-pay-step'); step.hidden = false;
+    step.innerHTML = '<div class="nopay"><b>¡Pago recibido! 🎉</b><p>Gracias. Mandanos tus datos por WhatsApp y agendamos la reunión de inicio.</p>' + (wa ? '<a class="co-btn" href="' + wa.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">Enviar mis datos por WhatsApp ↗</a>' : '<a class="co-btn" href="https://wa.me/' + WA + '" target="_blank" rel="noopener noreferrer">Escribinos por WhatsApp ↗</a>') + '</div>';
   }
 
   function init() {
@@ -65,11 +90,13 @@
     document.addEventListener('click', function (e) {
       var t = e.target; if (!t || !t.closest) return;
       var b = t.closest('.mside-i[data-pane]'); if (b) { showPane(b.dataset.pane); return; }
+      if (t.closest('[data-edit]')) { var pf2 = $('#plan-form'); pf2.hidden = false; $('#pf-pay-step').hidden = true; $('#whop-box').innerHTML = ''; return; }
       if (t.closest('[data-back]')) { var mac = $('#mac'); if (mac) mac.dataset.view = 'list'; return; }
       var c = t.closest('.copy');
       if (c && navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).then(function () { c.textContent = 'Copiado ✓'; setTimeout(function () { c.textContent = 'Copiar'; }, 1800); });
     });
     var pf = $('#plan-form'); if (pf) pf.addEventListener('submit', submitPlan);
+    paidReturn();
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(function () {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

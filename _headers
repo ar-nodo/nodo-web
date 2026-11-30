@@ -3,12 +3,14 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
-  Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=*, usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.whop.com https://*.whop.com https://*.whop.cloud; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.whop.com https://whop.com https://*.whop.cloud; frame-src https://whop.com https://*.whop.com https://*.whop.cloud https://js.stripe.com https://*.stripe.com https://pay.google.com https://applepay.cdn-apple.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://whop.com https://*.whop.com; object-src 'none'; upgrade-insecure-requests
 /vendor/*
   Cache-Control: public, max-age=604800
 /assets/*
   Cache-Control: public, max-age=604800
 /support.js
   Cache-Control: public, max-age=604800
+/sw.js
+  Cache-Control: no-cache

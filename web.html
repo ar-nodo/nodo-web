@@ -165,6 +165,44 @@ legend+*{clear:both}
 .done .mbtn{justify-content:center;min-height:48px}
 .mp-blue{background:#009EE3}
 .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px;font-size:12.5px;color:#86868B}
+/* ===== checkout estilo Apple (claro) ===== */
+.co-win{max-width:640px;margin:0 auto;border-radius:22px;overflow:hidden;background:#F2F2F4;color:#1D1D1F;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 50px 120px rgba(0,0,0,.6)}
+.co-bar{position:relative;display:flex;align-items:center;height:44px;padding:0 16px;background:#E8E8EB;border-bottom:1px solid #D9D9DE}
+.co-url{position:absolute;left:50%;transform:translateX(-50%);font-size:12.5px;color:#8E8E93}
+.co-in{padding:clamp(26px,5vw,48px) clamp(18px,5vw,48px) 30px}
+.co-h{font-family:'Figtree',sans-serif!important;font-weight:700!important;font-size:clamp(52px,10vw,88px)!important;letter-spacing:-.06em!important;line-height:.95;color:#1D1D1F}
+.co-lead{margin:18px 0 28px;font-size:clamp(17px,2vw,20px);line-height:1.5;color:#6E6E73}
+#plan-form{display:flex;flex-direction:column;gap:20px}
+.g{display:flex;flex-direction:column;gap:8px}
+.gl{padding:0 4px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#86868B}
+.gb{display:flex;flex-direction:column;border-radius:14px;background:#FFF;box-shadow:0 0 0 1px #E3E3E8;overflow:hidden}
+.gb>*+*{border-top:1px solid #E8E8ED!important}
+.gb input:not([type=radio]),.gb select,.gb textarea{width:100%;min-height:56px;padding:0 18px;border:0;border-radius:0;background:#FFF;color:#1D1D1F;font-family:inherit;font-size:17px;outline:none;-webkit-appearance:none;appearance:none}
+.gb textarea{min-height:96px;padding:16px 18px;resize:vertical}
+.gb select{background:#FFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2386868B' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") right 18px center/12px no-repeat;cursor:pointer}
+.gb select:invalid{color:#A1A1A6}
+.gb input::placeholder,.gb textarea::placeholder{color:#A1A1A6}
+.gb input:focus,.gb select:focus,.gb textarea:focus{background:#FBFBFD;box-shadow:inset 3px 0 0 #FF6400}
+.ro{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 18px;font-size:16px;cursor:pointer}
+.ro input{width:22px;height:22px;margin:0;accent-color:#1D1D1F}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:0 4px;font-size:14.5px;line-height:1.5;color:#6E6E73}
+.ck input{width:22px;height:22px;margin:0;flex:none;accent-color:#1D1D1F}
+.ck a,.co-tyc a{color:#1D1D1F;font-weight:600}
+#plan-form .err{margin:0;padding:0 4px;color:#D70015}
+.co-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;padding:0 18px;text-align:center;border:0;border-radius:14px;background:#1D1D1F;color:#FFF!important;font-family:inherit;font-size:18px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1),background .2s}
+.co-btn:hover{background:#000}
+.co-btn:active{transform:scale(.985)}
+.payas{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin-bottom:12px;font-size:16px}
+.payas span{color:#6E6E73}
+.payas b{overflow-wrap:anywhere}
+.chg{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#E8E8ED;color:#6E6E73;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.co-sum{margin:0 0 22px;font-size:15.5px;line-height:1.55;color:#6E6E73}
+.whop-box{min-height:0;border-radius:16px;overflow:hidden}
+.whop-box:not(:empty){min-height:560px;background:#FFF;box-shadow:0 0 0 1px #E3E3E8}
+.nopay{padding:22px;border-radius:16px;background:#FFF;box-shadow:0 0 0 1px #E3E3E8}
+.nopay b{display:block;font-size:17px}
+.nopay p{margin:6px 0 16px;font-size:15px;color:#6E6E73}
+.co-tyc{margin:24px 0 0;font-size:15px;color:#6E6E73}
 footer{padding:36px 0 44px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;letter-spacing:1.5px;color:#A0A0A0}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{text-decoration:none}
@@ -272,41 +310,52 @@ footer a{text-decoration:none}
 </div>
 </div></section>
 
-<section class="sec" id="pedir"><div class="wrap form-wrap">
-<div class="intro"><span class="lbl">EMPEZÁ HOY</span><h2 style="margin-top:12px">Pedí tu web.</h2><p>Contanos de tu negocio y pagá tus primeros <span data-plan="meses">3</span> meses (<span data-plan="inicio">$ —</span>). Después agendamos la reunión de inicio.</p></div>
-<div>
+<section class="sec" id="pedir"><div class="wrap">
+<div class="co-win">
+<div class="co-bar"><span class="tl"><i></i><i></i><i></i></span><span class="co-url">arnodo.site/web</span></div>
+<div class="co-in">
+<h2 class="co-h">Pedí tu web.</h2>
+<p class="co-lead">Contanos de tu negocio y pagá tus primeros <span data-plan="meses">3</span> meses (<span data-plan="inicio">$ —</span>). Después agendamos la reunión de inicio.</p>
+
 <form id="plan-form" novalidate>
-<fieldset><legend>TUS DATOS</legend>
-<label class="f"><span>Nombre</span><input name="nombre" autocomplete="name" required maxlength="80" placeholder="Tu nombre y apellido"></label>
-<label class="f"><span>Correo</span><input name="mail" type="email" autocomplete="email" required maxlength="120" placeholder="vos@mail.com"></label>
-</fieldset>
-<fieldset><legend>TU NEGOCIO</legend>
-<label class="f"><span>Nombre</span><input name="negocio" autocomplete="organization" required maxlength="80" placeholder="Nombre del negocio"></label>
-<label class="f"><span>Tipo de negocio</span><select name="rubro" required><option value="">Elegí uno ›</option><option>Gastronomía</option><option>Cafetería / pastelería</option><option>Tienda / comercio</option><option>Belleza / barbería</option><option>Alojamiento / cabañas</option><option>Servicios profesionales</option><option>Otro</option></select></label>
-<label class="f"><span>Ciudad</span><input name="ciudad" required maxlength="80" placeholder="Ej. Agua de Oro"></label>
-<label class="f"><span>Instagram</span><input name="instagram" maxlength="80" placeholder="@tunegocio (opcional)"></label>
-<label class="f"><span>Carta o web actual</span><input name="material" maxlength="200" placeholder="Link (opcional)"></label>
-<label class="f ta"><span>Contanos</span><textarea name="cuenta" maxlength="300" placeholder="Qué vendés, qué te gustaría que tenga tu web… (opcional)"></textarea></label>
-</fieldset>
-<fieldset><legend>DOMINIO</legend>
-<label class="opt"><input type="radio" name="dominio" value="No tengo · uso .arnodo.site" required checked> No tengo · uso tunegocio.arnodo.site</label>
-<label class="opt"><input type="radio" name="dominio" value="Ya tengo dominio"> Ya tengo dominio (.com, .com.ar…)</label>
-<label class="opt"><input type="radio" name="dominio" value="Quiero uno (lo pago aparte)"> Quiero uno (lo pago aparte)</label>
-</fieldset>
-<fieldset><legend>DÓNDE TE ESCRIBIMOS</legend>
-<label class="f"><span>Tu WhatsApp</span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required maxlength="25" placeholder="351 000 0000"></label>
-<label class="f"><span>WhatsApp de pedidos</span><input name="wapedidos" type="tel" inputmode="tel" maxlength="25" placeholder="Si es otro (opcional)"></label>
-</fieldset>
-<label class="chk"><input type="checkbox" name="tyc" required><span>Acepto los <a href="terminos.html" target="_blank">términos del plan</a> (mínimo <span data-plan="meses">3</span> meses pagados al inicio, dominio aparte, web con pedidos por WhatsApp y sin pagos online) y la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>
+<div class="g"><span class="gl">Tus datos</span><div class="gb">
+<input name="nombre" autocomplete="name" required maxlength="80" placeholder="Nombre y apellido" aria-label="Nombre y apellido">
+<input name="mail" type="email" autocomplete="email" required maxlength="120" placeholder="Correo electrónico" aria-label="Correo electrónico">
+</div></div>
+<div class="g"><span class="gl">Tu negocio</span><div class="gb">
+<input name="negocio" autocomplete="organization" required maxlength="80" placeholder="Nombre del negocio" aria-label="Nombre del negocio">
+<select name="rubro" required aria-label="Tipo de negocio"><option value="">¿Qué tipo de negocio es?</option><option>Gastronomía</option><option>Cafetería / pastelería</option><option>Tienda / comercio</option><option>Belleza / barbería</option><option>Alojamiento / cabañas</option><option>Servicios profesionales</option><option>Otro</option></select>
+<input name="ciudad" required maxlength="80" placeholder="Ciudad" aria-label="Ciudad">
+<input name="instagram" maxlength="80" placeholder="Instagram del negocio (opcional)" aria-label="Instagram">
+<input name="material" maxlength="200" placeholder="Tu carta, catálogo o web actual (opcional)" aria-label="Carta o web actual">
+<textarea name="cuenta" maxlength="300" placeholder="Contanos de tu negocio (opcional)" aria-label="Contanos de tu negocio"></textarea>
+</div></div>
+<div class="g"><span class="gl">Dominio</span><div class="gb">
+<label class="ro"><input type="radio" name="dominio" value="No tengo · uso .arnodo.site" checked><span>No tengo · uso <b>.arnodo.site</b> gratis</span></label>
+<label class="ro"><input type="radio" name="dominio" value="Ya tengo dominio"><span>Ya tengo dominio (.com, .com.ar…)</span></label>
+<label class="ro"><input type="radio" name="dominio" value="Quiero uno (lo pago aparte)"><span>Quiero uno (lo pago aparte)</span></label>
+</div></div>
+<div class="g"><span class="gl">Dónde te escribimos</span><div class="gb">
+<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required maxlength="25" placeholder="Tu WhatsApp" aria-label="Tu WhatsApp">
+<input name="wapedidos" type="tel" inputmode="tel" maxlength="25" placeholder="WhatsApp que recibe los pedidos (si es otro)" aria-label="WhatsApp de pedidos">
+</div></div>
+<label class="ck"><input type="checkbox" name="tyc" required><span>Acepto los términos del plan (mínimo <span data-plan="meses">3</span> meses pagados al inicio, dominio aparte, web con pedidos por WhatsApp y sin pagos online) y la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>
 <p class="err" id="pf-err" role="alert"></p>
-<button type="submit" class="mbtn big" style="border:0;cursor:pointer;justify-content:center">Continuar al pago · <span data-plan="inicio">$ —</span></button>
-<div class="trust"><span>🔒 Pago seguro con Mercado Pago</span><span>↻ Débito automático mensual</span><span>✕ Cancelás cuando quieras</span></div>
+<button type="submit" class="co-btn">Continuar al pago · <span data-plan="inicio">$ —</span></button>
 </form>
-<div class="done" id="pf-done" hidden>
-<span class="k">LISTO · ÚLTIMO PASO</span>
-<h3>¡Gracias! Ya casi está.</h3>
-<p id="pf-msg"></p>
-<div class="mp-act"><a class="mbtn mp-blue" id="pf-pay" href="#" target="_blank" rel="noopener noreferrer" hidden>Pagar con Mercado Pago ↗</a><a class="mbtn mbtn-ghost" id="pf-wa" href="#" target="_blank" rel="noopener noreferrer">Enviar mis datos por WhatsApp ↗</a></div>
+
+<div id="pf-pay-step" hidden>
+<div class="payas"><span>Pagando como</span><b id="pf-email"></b><button type="button" class="chg" data-edit>Cambiar</button></div>
+<p class="co-sum">Hoy pagás <span data-plan="inicio">$ —</span> por tus <span data-plan="meses">3</span> primeros meses. Desde el mes <span data-plan="desde">4</span>, <span data-plan="mes">$ —</span> al mes a la misma tarjeta.</p>
+<div id="whop-box" class="whop-box"></div>
+<div id="pf-nopay" class="nopay" hidden>
+<b>El pago online se habilita en breve.</b>
+<p>Mandanos tus datos por WhatsApp y te pasamos el link de pago.</p>
+<a class="co-btn" id="pf-wa" href="#" target="_blank" rel="noopener noreferrer">Enviar mis datos por WhatsApp ↗</a>
+</div>
+</div>
+
+<p class="co-tyc">Leé los <a href="terminos.html" target="_blank">términos del plan</a>.</p>
 </div>
 </div>
 </div></section>
